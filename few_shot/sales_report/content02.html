@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>2024年全球汽车销量TOP10品牌</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style type="text/tailwindcss">
+@layer utilities {
+.ppt-slide {
+@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+}
+}
+</style>
+<style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f8f9fa
+    }
+.title-font {
+    font-family: "Noto Serif SC", serif
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: rtl
+    }</style></head>
+<body>
+<div class="ppt-slide h-[720px] flex flex-col" style="background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%)">
+<div class="h-[85px] flex items-center px-16" style="background: rgba(25, 118, 210, 0.08)">
+<h1 class="text-4xl font-bold text-blue-900 title-font">2024年全球汽车销量TOP10品牌</h1>
+</div>
+
+<div class="flex-grow flex px-16 py-6">
+<div class="w-1/2 pr-6 flex flex-col justify-center">
+<table class="w-full border-collapse">
+<thead>
+<tr style="background: rgba(25, 118, 210, 0.12)">
+<th class="text-left px-4 py-3 text-blue-900 font-semibold text-lg rounded-tl-lg">排名</th>
+<th class="text-left px-4 py-3 text-blue-900 font-semibold text-lg">品牌</th>
+<th class="text-center px-4 py-3 text-blue-900 font-semibold text-lg">销量（万辆）</th>
+<th class="text-center px-4 py-3 text-blue-900 font-semibold text-lg rounded-tr-lg">同比变化</th>
+</tr>
+</thead>
+<tbody class="text-base">
+<tr style="background: rgba(255, 255, 255, 0.6)">
+<td class="px-4 py-3 font-bold text-blue-900">1</td>
+<td class="px-4 py-3 text-blue-800">丰田</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">1082</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-2.9%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.4)">
+<td class="px-4 py-3 font-bold text-blue-900">2</td>
+<td class="px-4 py-3 text-blue-800">大众</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">903</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-3.5%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.6)">
+<td class="px-4 py-3 font-bold text-blue-900">3</td>
+<td class="px-4 py-3 text-blue-800">现代起亚</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">723</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-1.0%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.4)">
+<td class="px-4 py-3 font-bold text-blue-900">4</td>
+<td class="px-4 py-3 text-blue-800">Stellantis</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">665</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-4.3%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.6)">
+<td class="px-4 py-3 font-bold text-blue-900">5</td>
+<td class="px-4 py-3 text-blue-800 font-semibold">比亚迪</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">427</td>
+<td class="px-4 py-3 text-center text-green-600 font-semibold">+41%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.4)">
+<td class="px-4 py-3 font-bold text-blue-900">6</td>
+<td class="px-4 py-3 text-blue-800">通用</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">600</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-3.2%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.6)">
+<td class="px-4 py-3 font-bold text-blue-900">7</td>
+<td class="px-4 py-3 text-blue-800">福特</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">390</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-1.3%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.4)">
+<td class="px-4 py-3 font-bold text-blue-900">8</td>
+<td class="px-4 py-3 text-blue-800">本田</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">381</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-4.6%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.6)">
+<td class="px-4 py-3 font-bold text-blue-900">9</td>
+<td class="px-4 py-3 text-blue-800">日产</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">335</td>
+<td class="px-4 py-3 text-center text-red-600 font-semibold">-3.2%</td>
+</tr>
+<tr style="background: rgba(255, 255, 255, 0.4)">
+<td class="px-4 py-3 font-bold text-blue-900">10</td>
+<td class="px-4 py-3 text-blue-800 font-semibold">吉利</td>
+<td class="px-4 py-3 text-center text-blue-900 font-semibold">333</td>
+<td class="px-4 py-3 text-center text-green-600 font-semibold">+22.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="w-1/2 pl-6 flex flex-col justify-center">
+<h2 class="text-2xl font-semibold text-blue-900 mb-4 flex items-center">
+<i class="material-icons mr-3 text-blue-600" style="font-size: 32px">bar_chart</i>
+TOP10品牌销量对比（万辆）
+</h2>
+<div class="bg-white bg-opacity-70 rounded-xl p-6 shadow-lg">
+<canvas id="salesChart" style="height: 480px"></canvas>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const ctx = document.getElementById('salesChart').getContext('2d');
+const salesChart = new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['丰田', '大众', '现代起亚', 'Stellantis', '比亚迪', '通用', '福特', '本田', '日产', '吉利'],
+datasets: [{
+label: '2024年销量',
+data: [1082, 903, 723, 665, 427, 600, 390, 381, 335, 333],
+backgroundColor: [
+'#1976D2',
+'#42A5F5',
+'#64B5F6',
+'#90CAF9',
+'#2E7D32',
+'#1E88E5',
+'#42A5F5',
+'#64B5F6',
+'#90CAF9',
+'#388E3C'
+],
+borderColor: [
+'#0D47A1',
+'#1565C0',
+'#1976D2',
+ '#1E88E5',
+ '#1B5E20',
+ '#0D47A1',
+ '#1565C0',
+ '#1976D2',
+ '#1E88E5',
+ '#1B5E20'
+],
+borderWidth: 2
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: {
+display: false
+},
+tooltip: {
+backgroundColor: 'rgba(25, 118, 210, 0.9)',
+titleFont: {
+size: 16,
+family: 'Noto Sans SC'
+},
+bodyFont: {
+size: 14,
+family: 'Noto Sans SC'
+},
+padding: 12,
+cornerRadius: 8,
+displayColors: false
+}
+},
+scales: {
+y: {
+beginAtZero: true,
+max: 1200,
+ticks: {
+font: {
+size: 14,
+family: 'Noto Sans SC'
+},
+color: '#1565C0',
+callback: function(value) {
+return value + '万';
+}
+},
+grid: {
+color: 'rgba(25, 118, 210, 0.1)'
+}
+},
+x: {
+ticks: {
+font: {
+size: 14,
+family: 'Noto Sans SC',
+weight: 500
+},
+color: '#0D47A1'
+},
+grid: {
+display: false
+}
+}
+}
+}
+});
+</script>
+</body>
+</html>

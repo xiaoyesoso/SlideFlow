@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>字母学习</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.cn.font.mi.com/font/css?family=MiSans:300,400,500,600,700:Chinese_Simplify,Latin&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Nunito", "MiSans", sans-serif;
+    background: #f5f5f5
+    }
+.text-gradient {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text
+    }
+.floating-letter {
+    position: absolute;
+    font-weight: 800;
+    opacity: 0.08
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: rtl
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-gradient-to-br from-pink-50 via-white to-teal-50 flex h-[720px]">
+        <!-- Floating Letters Background -->
+        <div class="floating-letter text-pink-500" style="font-size: 140px;
+top: 80px;
+left: 120px">Aa</div>
+        <div class="floating-letter text-teal-500" style="font-size: 120px;
+top: 200px;
+right: 150px">Bb</div>
+        <div class="floating-letter text-yellow-500" style="font-size: 130px;
+bottom: 150px;
+left: 200px">Cc</div>
+        <div class="floating-letter text-purple-500" style="font-size: 110px;
+bottom: 100px;
+right: 180px">Dd</div>
+        <div class="floating-letter text-orange-500" style="font-size: 100px;
+top: 350px;
+left: 380px">Ee</div>
+        <div class="floating-letter text-blue-500" style="font-size: 95px;
+top: 450px;
+right: 340px">Ff</div>
+        
+        <!-- Main Content -->
+        <div class="w-3/5 pl-[70px] pr-10 flex flex-col justify-center relative z-10">
+            <!-- Badge -->
+            <div class="flex items-center mb-6">
+                <div class="bg-gradient-to-r from-pink-400 to-teal-400 text-white px-5 py-2 rounded-full text-base font-semibold tracking-wide shadow-lg">
+                    <i class="material-icons text-sm align-middle mr-1">menu_book</i>
+                    Chapter 1
+                </div>
+            </div>
+            
+            <!-- Main Title -->
+            <h1 class="text-[70px] font-extrabold leading-tight mb-6">
+                <span class="text-gradient">字母学习</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <div class="text-[26px] font-semibold text-gray-700 mb-8 flex items-center">
+                <i class="material-icons text-4xl text-pink-500 mr-3">font_download</i>
+                26个英文字母认读与书写
+            </div>
+            
+            <!-- Divider -->
+            <div class="w-32 h-2 bg-gradient-to-r from-pink-400 via-teal-400 to-yellow-400 rounded-full mb-8"></div>
+            
+            <!-- Learning Points -->
+            <div class="flex items-center space-x-4 text-lg text-gray-600">
+                <div class="flex items-center bg-white px-4 py-2 rounded-lg shadow-md">
+                    <i class="material-icons text-pink-500 mr-2">check_circle</i>
+                    <span>正确认读字母</span>
+                </div>
+                <div class="flex items-center bg-teal-50 px-4 py-2 rounded-lg border-2 border-teal-200">
+                    <i class="material-icons text-teal-500 mr-2">check_circle</i>
+                    <span>规范书写格式</span>
+                </div>
+                <div class="flex items-center bg-yellow-50 px-4 py-2 rounded-lg border-2 border-yellow-200">
+                    <i class="material-icons text-yellow-600 mr-2">check_circle</i>
+                    <span>掌握发音规则</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Content -->
+        <div class="w-2/5 pl-10 pr-[70px] flex items-center relative z-10">
+            <div class="w-full">
+                <div class="bg-white rounded-3xl shadow-2xl p-6">
+                    <img src="https://autoglm-agent.aminer.cn/fba3f2e5-030e-42f3-a3c8-2193454a8109.jpg" alt="字母学习" class="w-full h-[480px] object-contain rounded-2xl"/>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 via-teal-400 to-yellow-400"></div>
+    </div>
+</body>
+</html>

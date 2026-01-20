@@ -1,0 +1,12 @@
+flask
+langgraph
+openai
+duckduckgo-search
+tenacity
+playwright
+pymupdf
+python-pptx
+Pillow
+beautifulsoup4
+requests
+jinja2

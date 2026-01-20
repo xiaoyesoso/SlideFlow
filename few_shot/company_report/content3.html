@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>销售趋势分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.trend-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+.trend-card:hover {
+    transform: translatey(-3px);
+    box-shadow: 0 8px 30px rgba(0, 61, 130, 0.15)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">销售趋势分析</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">Monthly Sales Trend</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="h-[635px] flex">
+            <!-- Left Section - Chart -->
+            <div class="w-3/5 px-[70px] flex flex-col justify-center">
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <canvas id="salesTrendChart" style="height: 420px"></canvas>
+                </div>
+            </div>
+            
+            <!-- Right Section - Insights -->
+            <div class="w-2/5 pr-[70px] pl-8 flex flex-col justify-center">
+                <div class="mb-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">insights</i>
+                        <span class="text-gray-500 text-lg">Key Insights</span>
+                    </div>
+                    <div class="text-[42px] font-bold primary-color leading-tight mb-5">
+                        趋势洞察
+                    </div>
+                    <div class="w-20 h-1 bg-accent rounded mb-6"></div>
+                </div>
+                
+                <!-- Trend Summary -->
+                <div class="trend-card p-5 mb-4 border-l-4 border-[#4CAF50]">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="text-gray-500 text-[18px]">季度总销售额</div>
+                        <div class="text-[#4CAF50] font-bold text-[28px]">1,200万</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-gray-500 text-[18px]">同比增长率</div>
+                        <div class="text-[#4CAF50] font-bold text-[24px]">↑ 18%</div>
+                    </div>
+                </div>
+                
+                <!-- Monthly Highlights -->
+                <div class="space-y-3">
+                    <div class="trend-card p-4 border-l-4 border-[#003D82]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">1月销售额</span>
+                            <span class="font-bold primary-color text-[22px]">350万</span>
+                        </div>
+                        <div class="text-gray-400 text-sm mt-1">春节影响，销售平稳</div>
+                    </div>
+                    
+                    <div class="trend-card p-4 border-l-4 border-[#0E9ED6]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">2月销售额</span>
+                            <span class="font-bold primary-color text-[22px]">380万</span>
+                        </div>
+                        <div class="text-gray-400 text-sm mt-1">环比增长8.6%</div>
+                    </div>
+                    
+                    <div class="trend-card p-4 border-l-4 border-[#FF9800]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">3月销售额</span>
+                            <span class="font-bold primary-color text-[22px]">470万</span>
+                        </div>
+                        <div class="text-gray-400 text-sm mt-1">环比增长23.7%，消费需求释放</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const ctx = document.getElementById('salesTrendChart').getContext('2d');
+        const salesTrendChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['1月', '2月', '3月'],
+                datasets: [{
+                    label: '销售额（万元）',
+                    data: [350, 380, 470],
+                    borderColor: '#0E9ED6',
+                    backgroundColor: 'rgba(14, 158, 214, 0.1)',
+                    borderWidth: 4,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 8,
+                    pointBackgroundColor: '#0E9ED6',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 3,
+                    pointHoverRadius: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 61, 130, 0.9)',
+                        titleFont: {
+                            size: 16,
+                            family: "'Noto Sans SC', sans-serif"
+                        },
+                        bodyFont: {
+                            size: 18,
+                            family: "'Noto Sans SC', sans-serif"
+                        },
+                        padding: 16,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return '销售额: ' + context.parsed.y + '万元';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 300,
+                        max: 500,
+                        ticks: {
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans SC', sans-serif"
+                            },
+                            color: '#666',
+                            callback: function(value) {
+                                return value + '万';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 16,
+                                family: "'Noto Sans SC', sans-serif",
+                                weight: '500'
+                            },
+                            color: '#333'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

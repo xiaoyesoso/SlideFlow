@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>销售数据分析方法</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.method-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    transition: all 0.3s ease
+    }
+.method-card:hover {
+    transform: translatey(-8px);
+    box-shadow: 0 12px 40px rgba(0, 61, 130, 0.15)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">销售数据分析方法</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">CHAPTER 01</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="h-[635px] flex">
+            <!-- Left Section -->
+            <div class="w-2/5 px-[70px] flex flex-col justify-center">
+                <div class="mb-8">
+                    <div class="flex items-center mb-4">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">psychology</i>
+                        <span class="text-gray-500 text-lg">Core Analysis Methods</span>
+                    </div>
+                    <div class="text-[48px] font-bold primary-color leading-tight mb-6">
+                        四大核心<br/>分析方法
+                    </div>
+                    <div class="w-20 h-1 bg-accent rounded mb-8"></div>
+                    <div class="text-gray-600 text-lg leading-relaxed">
+                        掌握描述性、诊断性、预测性和对比性四种分析类型，构建完整的销售数据分析体系，从数据中洞察业务增长机会。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Grid -->
+            <div class="w-3/5 pr-[70px] pl-8 grid grid-cols-2 gap-6 pt-8 pb-8">
+                <!-- Card 1: Descriptive Analysis -->
+                <div class="method-card p-6 border-t-4 border-[#003D82]">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 rounded-xl bg-[#003D82] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#003D82] text-4xl">visibility</i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[24px] font-bold primary-color mb-2">描述性分析</div>
+                            <div class="text-gray-400 text-base">Descriptive</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <i class="material-icons text-[#003D82] mr-2">arrow_forward</i>
+                        <span class="text-gray-700 text-lg font-medium">看清现状</span>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Diagnostic Analysis -->
+                <div class="method-card p-6 border-t-4 border-[#0E9ED6]">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 rounded-xl bg-[#0E9ED6] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#0E9ED6] text-4xl">troubleshoot</i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[24px] font-bold primary-color mb-2">诊断性分析</div>
+                            <div class="text-gray-400 text-base">Diagnostic</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <i class="material-icons text-[#0E9ED6] mr-2">arrow_forward</i>
+                        <span class="text-gray-700 text-lg font-medium">定位问题</span>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Predictive Analysis -->
+                <div class="method-card p-6 border-t-4 border-[#4CAF50]">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 rounded-xl bg-[#4CAF50] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#4CAF50] text-4xl">trending_up</i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[24px] font-bold primary-color mb-2">预测性分析</div>
+                            <div class="text-gray-400 text-base">Predictive</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <i class="material-icons text-[#4CAF50] mr-2">arrow_forward</i>
+                        <span class="text-gray-700 text-lg font-medium">未来规划</span>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Comparative Analysis -->
+                <div class="method-card p-6 border-t-4 border-[#FF9800]">
+                    <div class="flex items-start mb-4">
+                        <div class="w-16 h-16 rounded-xl bg-[#FF9800] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#FF9800] text-4xl">compare_arrows</i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[24px] font-bold primary-color mb-2">对比性分析</div>
+                            <div class="text-gray-400 text-base">Comparative</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center mt-4">
+                        <i class="material-icons text-[#FF9800] mr-2">arrow_forward</i>
+                        <span class="text-gray-700 text-lg font-medium">横向比较</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>目录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.cn.font.mi.com/font/css?family=MiSans:300,400,500,600,700:Chinese_Simplify,Latin&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Nunito", "MiSans", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #FF6B6B
+    }
+.secondary-color {
+    color: #4ECDC4
+    }
+.accent-color {
+    color: #FFE66D
+    }
+.text-gradient {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text
+    }
+.content-card {
+    transition: transform 0.2s
+    }
+.content-card:hover {
+    transform: translatex(8px)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: rtl
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-gradient-to-br from-pink-50 via-white to-teal-50 flex flex-col">
+        <!-- Header -->
+        <div class="h-[85px] flex items-center px-[70px] border-b-4 border-gradient-to-r from-pink-400 to-teal-400">
+            <i class="material-icons text-4xl text-pink-500 mr-4">menu_book</i>
+            <h1 class="text-[40px] font-bold text-gradient">目录</h1>
+            <div class="ml-auto flex items-center space-x-2 text-gray-500 text-lg">
+                <i class="material-icons text-pink-500">library_books</i>
+                <span>CONTENTS</span>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-grow flex px-[70px] py-10">
+            <!-- Left Section - Introduction -->
+            <div class="w-2/5 pr-10 flex flex-col justify-center">
+                <div class="bg-white rounded-2xl p-8 shadow-xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center mr-4">
+                            <i class="material-icons text-white text-4xl">school</i>
+                        </div>
+                        <span class="text-3xl font-bold text-gray-800">课程导航</span>
+                    </div>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        本课程从字母、颜色、数字三个基础维度入手，配合发音技巧与日常句子，帮助一年级学生建立英语学习兴趣。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-2 bg-pink-50 px-4 py-3 rounded-lg">
+                            <i class="material-icons text-pink-500">check_circle</i>
+                            <span class="text-gray-700 font-medium">基础词汇</span>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-teal-50 px-4 py-3 rounded-lg">
+                            <i class="material-icons text-teal-500">check_circle</i>
+                            <span class="text-gray-700 font-medium">发音训练</span>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-yellow-50 px-4 py-3 rounded-lg">
+                            <i class="material-icons text-yellow-600">check_circle</i>
+                            <span class="text-gray-700 font-medium">情景对话</span>
+                        </div>
+                        <div class="flex items-center space-x-2 bg-purple-50 px-4 py-3 rounded-lg">
+                            <i class="material-icons text-purple-500">check_circle</i>
+                            <span class="text-gray-700 font-medium">趣味学习</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Menu Items -->
+            <div class="w-3/5 pl-10 flex items-center">
+                <div class="w-full space-y-4">
+                    <!-- Item 1 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-pink-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">font_download</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">字母学习</span>
+                                    <span class="text-pink-500 font-bold">01</span>
+                                </div>
+                                <div class="text-gray-500 text-base">26个英文字母认读与书写</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-teal-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-400 to-teal-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">palette</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">颜色学习</span>
+                                    <span class="text-teal-500 font-bold">02</span>
+                                </div>
+                                <div class="text-gray-500 text-base">8种基本颜色</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 3 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-yellow-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">123</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">数字学习</span>
+                                    <span class="text-yellow-600 font-bold">03</span>
+                                </div>
+                                <div class="text-gray-500 text-base">数字1-10</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 4 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-purple-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-400 to-purple-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">record_voice_over</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">发音技巧</span>
+                                    <span class="text-purple-500 font-bold">04</span>
+                                </div>
+                                <div class="text-gray-500 text-base">字母、颜色、数字和简单句</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 5 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-orange-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">chat_bubble</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">简单句子</span>
+                                    <span class="text-orange-500 font-bold">05</span>
+                                </div>
+                                <div class="text-gray-500 text-base">日常英语问候与交流</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 6 -->
+                    <div class="content-card bg-white rounded-xl p-5 shadow-lg hover:shadow-xl border-l-4 border-blue-400">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center mr-5 flex-shrink-0">
+                                <i class="material-icons text-white text-3xl">lightbulb</i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <span class="text-2xl font-bold text-gray-800 mr-3">教学资源</span>
+                                    <span class="text-blue-500 font-bold">06</span>
+                                </div>
+                                <div class="text-gray-500 text-base">教学方法与评价方式</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="h-2 bg-gradient-to-r from-pink-400 via-teal-400 to-yellow-400"></div>
+    </div>
+</body>
+</html>

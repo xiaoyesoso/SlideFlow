@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>销售数据分析类型</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.analysis-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    table-layout: fixed;
+}
+.analysis-table th {
+    background: linear-gradient(135deg, #003D82 0%, #0056b3 100%);
+    color: white;
+    font-weight: 600;
+    padding: 16px 20px;
+    text-align: left
+    }
+.analysis-table td {
+    background: white;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    word-break: break-word;
+    overflow: hidden;
+}
+.analysis-table tr:last-child td {
+    border-bottom: none
+    }
+.analysis-table tr:hover td {
+    background: #f8fbff
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">销售数据分析类型</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">Analysis Types</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="h-[635px] flex">
+            <!-- Left Section -->
+            <div class="w-2/5 px-[70px] flex flex-col justify-center">
+                <div class="mb-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">table_chart</i>
+                        <span class="text-gray-500 text-lg">Analysis Framework</span>
+                    </div>
+                    <div class="text-[42px] font-bold primary-color leading-tight mb-5">
+                        四大分析<br/>类型详解
+                    </div>
+                    <div class="w-20 h-1 bg-accent rounded mb-6"></div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-[#003D82] overflow-hidden">
+                        <div class="flex items-center mb-2">
+                            <i class="material-icons text-[#003D82] mr-2">info</i>
+                            <span class="text-gray-700 font-medium">分析维度</span>
+                        </div>
+                        <div class="text-gray-500 text-base">看清现状 → 定位问题 → 未来规划 → 横向比较</div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-4 border-l-4 border-[#0E9ED6] overflow-hidden">
+                        <div class="flex items-center mb-2">
+                            <i class="material-icons text-[#0E9ED6] mr-2">check_circle</i>
+                            <span class="text-gray-700 font-medium">应用场景</span>
+                        </div>
+                        <div class="text-gray-500 text-base">月度报表、目标未达成、销售预测、竞品分析</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Table -->
+            <div class="w-3/5 pr-[70px] pl-8 flex items-center">
+                <div class="w-full">
+                    <table class="analysis-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 22%">分析类型</th>
+                                <th style="width: 26%">主要内容</th>
+                                <th style="width: 26%">应用场景</th>
+                                <th style="width: 26%">分析方法</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-[#003D82] bg-opacity-10 flex items-center justify-center mr-2">
+                                            <i class="material-icons text-[#003D82] text-lg">visibility</i>
+                                        </div>
+                                        <span class="font-semibold primary-color">描述性分析</span>
+                                    </div>
+                                </td>
+                                <td class="text-gray-700 text-[18px]">销售额、销量、毛利率等指标统计</td>
+                                <td class="text-gray-700 text-[18px]">月度、季度销售报表</td>
+                                <td class="text-gray-700 text-[18px]">数据透视表、SUM、AVERAGE函数</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-[#0E9ED6] bg-opacity-10 flex items-center justify-center mr-2">
+                                            <i class="material-icons text-[#0E9ED6] text-lg">troubleshoot</i>
+                                        </div>
+                                        <span class="font-semibold primary-color">诊断性分析</span>
+                                    </div>
+                                </td>
+                                <td class="text-gray-700 text-[18px]">分析销售波动原因，定位问题</td>
+                                <td class="text-gray-700 text-[18px]">销售目标未达成、异常数据排查</td>
+                                <td class="text-gray-700 text-[18px]">对比分析、相关性分析</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-[#4CAF50] bg-opacity-10 flex items-center justify-center mr-2">
+                                            <i class="material-icons text-[#4CAF50] text-lg">trending_up</i>
+                                        </div>
+                                        <span class="font-semibold primary-color">预测性分析</span>
+                                    </div>
+                                </td>
+                                <td class="text-gray-700 text-[18px]">基于历史数据预测未来趋势</td>
+                                <td class="text-gray-700 text-[18px]">销售预测、库存规划</td>
+                                <td class="text-gray-700 text-[18px]">移动平均、回归分析</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-lg bg-[#FF9800] bg-opacity-10 flex items-center justify-center mr-2">
+                                            <i class="material-icons text-[#FF9800] text-lg">compare_arrows</i>
+                                        </div>
+                                        <span class="font-semibold primary-color">对比性分析</span>
+                                    </div>
+                                </td>
+                                <td class="text-gray-700 text-[18px]">不同维度、时期或产品的对比</td>
+                                <td class="text-gray-700 text-[18px]">竞品分析、区域对比</td>
+                                <td class="text-gray-700 text-[18px]">指标对比、比率分析</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

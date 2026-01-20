@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Let's Learn English Together!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.cn.font.mi.com/font/css?family=MiSans:300,400,500,600,700:Chinese_Simplify,Latin&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Nunito", "MiSans", sans-serif;
+    background: #f5f5f5
+    }
+.text-gradient {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text
+    }
+.floating-icon {
+    animation: float 3s ease-in-out infinite
+    }
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+        } 50% {
+        transform: translateY(-10px);
+        }
+    }
+.sparkle {
+    animation: sparkle 2s ease-in-out infinite
+    }
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+        } 50% {
+        opacity: 1;
+        transform: scale(1.2);
+        }
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: rtl
+    }</style></head>
+<body>
+    <div class="ppt-slide h-[720px] relative">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://autoglm-agent.aminer.cn/6b40950b-f377-43e1-86d5-d4709e56cd98.jpg" alt="Students Learning" class="w-full h-full object-cover"/>
+            <div class="absolute inset-0 bg-gradient-to-br from-pink-50/90 via-white/85 to-teal-50/90"></div>
+        </div>
+        
+        <!-- Floating Decorative Elements -->
+        <div class="floating-icon absolute top-20 left-40 text-pink-400 opacity-20">
+            <i class="material-icons text-6xl">favorite</i>
+        </div>
+        <div class="floating-icon absolute top-40 right-40 text-teal-400 opacity-20" style="animation-delay: 0.5s">
+            <i class="material-icons text-5xl">star</i>
+        </div>
+        <div class="floating-icon absolute bottom-32 left-60 text-yellow-400 opacity-20" style="animation-delay: 1s">
+            <i class="material-icons text-7xl">emoji_events</i>
+        </div>
+        <div class="floating-icon absolute bottom-40 right-60 text-pink-400 opacity-20" style="animation-delay: 1.5s">
+            <i class="material-icons text-5xl">school</i>
+        </div>
+        
+        <!-- Sparkles -->
+        <div class="sparkle absolute top-32 left-80">
+            <i class="material-icons text-4xl text-pink-300">star</i>
+        </div>
+        <div class="sparkle absolute top-48 right-56" style="animation-delay: 0.7s">
+            <i class="material-icons text-3xl text-teal-300">star</i>
+        </div>
+        <div class="sparkle absolute bottom-52 left-72" style="animation-delay: 1.2s">
+            <i class="material-icons text-4xl text-yellow-300">star</i>
+        </div>
+        <div class="sparkle absolute bottom-36 right-72" style="animation-delay: 1.7s">
+            <i class="material-icons text-3xl text-pink-300">star</i>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="relative z-10 h-full flex flex-col justify-center items-center px-20">
+            <!-- Icon -->
+            <div class="mb-8">
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-pink-400 to-teal-500 flex items-center justify-center shadow-2xl">
+                    <i class="material-icons text-white text-6xl">language</i>
+                </div>
+            </div>
+            
+            <!-- Main Title -->
+            <h1 class="text-[68px] font-extrabold text-center mb-6">
+                <span class="text-gradient">Let's Learn English Together!</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <div class="text-[42px] font-bold text-gray-700 text-center mb-10">
+                让我们一起快乐学英语！
+            </div>
+            
+            <!-- Decorative Divider -->
+            <div class="flex items-center space-x-4 mb-10">
+                <div class="w-16 h-1 bg-gradient-to-r from-pink-400 to-teal-400 rounded-full"></div>
+                <i class="material-icons text-4xl text-pink-400">auto_awesome</i>
+                <div class="w-16 h-1 bg-gradient-to-r from-teal-400 to-yellow-400 rounded-full"></div>
+            </div>
+            
+            <!-- Encouragement Message -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl px-12 py-6 shadow-xl max-w-4xl">
+                <p class="text-2xl text-gray-700 text-center leading-relaxed">
+                    <span class="font-semibold text-pink-500">每一个字母</span>都藏着故事，
+                    <span class="font-semibold text-teal-500">每一种颜色</span>都有魔法，
+                    <span class="font-semibold text-yellow-500">每一个数字</span>都带来惊喜。
+                    让我们在英语的世界里，快乐成长！
+                </p>
+            </div>
+            
+            <!-- Bottom Icons -->
+            <div class="flex items-center space-x-8 mt-12">
+                <div class="flex items-center space-x-2">
+                    <i class="material-icons text-3xl text-pink-400">favorite</i>
+                    <span class="text-lg font-semibold text-gray-600">热爱学习</span>
+                </div>
+                <div class="w-1 h-8 bg-gray-300"></div>
+                <div class="flex items-center space-x-2">
+                    <i class="material-icons text-3xl text-teal-400">lightbulb</i>
+                    <span class="text-lg font-semibold text-gray-600">勇于探索</span>
+                </div>
+                <div class="w-1 h-8 bg-gray-300"></div>
+                <div class="flex items-center space-x-2">
+                    <i class="material-icons text-3xl text-yellow-500">celebration</i>
+                    <span class="text-lg font-semibold text-gray-600">享受成长</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-gradient-to-r from-pink-400 via-teal-400 to-yellow-400"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+PPT 主题: {topic}
+章节标题: {chapter_title}
+章节摘要: {chapter_summary}
+{chapter_search_context}
+
+{language_instruction}

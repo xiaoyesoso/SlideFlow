@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>字母学习（上）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.cn.font.mi.com/font/css?family=MiSans:300,400,500,600,700:Chinese_Simplify,Latin&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Nunito", "MiSans", sans-serif;
+    background: #f5f5f5
+    }
+.text-gradient {
+    background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text
+    }
+.letter-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s
+    }
+.letter-card:hover {
+    transform: translatey(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: rtl
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-gradient-to-br from-pink-50 via-white to-teal-50 flex flex-col">
+        <!-- Header -->
+        <div class="h-[85px] flex items-center px-[70px] border-b-4 border-gradient-to-r from-pink-400 to-teal-400">
+            <i class="material-icons text-4xl text-pink-500 mr-4">font_download</i>
+            <h1 class="text-[40px] font-bold text-gradient">字母学习（上）</h1>
+            <div class="ml-auto flex items-center space-x-2 text-gray-500 text-lg">
+                <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full font-semibold">A-M</span>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-grow flex px-[70px] py-8">
+            <!-- Left Section - Learning Tips -->
+            <div class="w-1/4 pr-6 flex flex-col justify-center">
+                <div class="bg-white rounded-2xl p-6 shadow-lg mb-5">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="material-icons text-teal-500 mr-2">lightbulb</i>
+                        学习要点
+                    </h3>
+                    <div class="space-y-3 text-base text-gray-600">
+                        <div class="flex items-start">
+                            <i class="material-icons text-pink-500 text-lg mr-2 mt-0.5">check_circle</i>
+                            <span>正确认读字母发音</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="material-icons text-teal-500 text-lg mr-2 mt-0.5">check_circle</i>
+                            <span>识别字母相关词汇</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="material-icons text-yellow-500 text-lg mr-2 mt-0.5">check_circle</i>
+                            <span>掌握大小写形式</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-pink-500 to-teal-500 rounded-2xl p-6 text-white">
+                    <div class="text-center mb-3">
+                        <div class="text-5xl font-extrabold">13</div>
+                        <div class="text-lg opacity-90">英文字母</div>
+                    </div>
+                    <div class="h-1 bg-white/30 rounded-full"></div>
+                    <div class="text-center mt-3 text-sm opacity-80">
+                        Aa - Mn
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Letters Grid -->
+            <div class="w-3/4 pl-6 flex items-center">
+                <div class="w-full grid grid-cols-4 gap-4">
+                    <!-- Letter Cards -->
+                    <div class="letter-card p-4 border-l-4 border-pink-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-pink-500">Aa</span>
+                            <span class="text-base font-semibold text-gray-500">/æ/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-pink-400 mr-2">apple</i>
+                            <span class="text-gray-700 text-base">Apple</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-teal-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-teal-500">Bb</span>
+                            <span class="text-base font-semibold text-gray-500">/b/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-teal-400 mr-2">sports_baseball</i>
+                            <span class="text-gray-700 text-base">Ball</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-yellow-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-yellow-600">Cc</span>
+                            <span class="text-base font-semibold text-gray-500">/k/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-yellow-500 mr-2">pets</i>
+                            <span class="text-gray-700 text-base">Cat</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-purple-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-purple-500">Dd</span>
+                            <span class="text-base font-semibold text-gray-500">/d/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-purple-400 mr-2">cruelty_free</i>
+                            <span class="text-gray-700 text-base">Dog</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-orange-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-orange-500">Ee</span>
+                            <span class="text-base font-semibold text-gray-500">/e/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-orange-400 mr-2">egg</i>
+                            <span class="text-gray-700 text-base">Egg</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-blue-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-blue-500">Ff</span>
+                            <span class="text-base font-semibold text-gray-500">/f/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-blue-400 mr-2">set_meal</i>
+                            <span class="text-gray-700 text-base">Fish</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-green-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-green-500">Gg</span>
+                            <span class="text-base font-semibold text-gray-500">/g/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-green-400 mr-2">grass</i>
+                            <span class="text-gray-700 text-base">Grass</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-red-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-red-500">Hh</span>
+                            <span class="text-base font-semibold text-gray-500">/h/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-red-400 mr-2">home</i>
+                            <span class="text-gray-700 text-base">House</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-indigo-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-indigo-500">Ii</span>
+                            <span class="text-base font-semibold text-gray-500">/ɪ/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-indigo-400 mr-2">ice_skating</i>
+                            <span class="text-gray-700 text-base">Ice</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-pink-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-pink-600">Jj</span>
+                            <span class="text-base font-semibold text-gray-500">/dʒ/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-pink-400 mr-2">sports_soccer</i>
+                            <span class="text-gray-700 text-base">Jump</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-teal-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-teal-600">Kk</span>
+                            <span class="text-base font-semibold text-gray-500">/k/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-teal-400 mr-2">key</i>
+                            <span class="text-gray-700 text-base">Key</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-yellow-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-yellow-600">Ll</span>
+                            <span class="text-base font-semibold text-gray-500">/l/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-yellow-400 mr-2">lunch_dining</i>
+                            <span class="text-gray-700 text-base">Lemon</span>
+                        </div>
+                    </div>
+                    
+                    <div class="letter-card p-4 border-l-4 border-purple-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl font-bold text-purple-600">Mm</span>
+                            <span class="text-base font-semibold text-gray-500">/m/</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="material-icons text-2xl text-purple-400 mr-2">mood</i>
+                            <span class="text-gray-700 text-base">Moon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Accent -->
+        <div class="h-2 bg-gradient-to-r from-pink-400 via-teal-400 to-yellow-400"></div>
+    </div>
+</body>
+</html>

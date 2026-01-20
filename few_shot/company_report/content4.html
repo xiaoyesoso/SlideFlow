@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>图文布局示例</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>
+        body { font-family: "Noto Sans SC", sans-serif; background: #f5f5f5 }
+        .primary-color { color: #003D82 }
+        .accent-color { color: #0E9ED6 }
+        .bg-primary { background-color: #003D82 }
+        .bg-accent { background-color: #0E9ED6 }
+        .bg-slide { background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%) }
+        .image-container { 
+            border-radius: 20px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0, 61, 130, 0.15);
+            position: relative;
+        }
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,61,130,0.8), transparent);
+            padding: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">图文并茂展示标题</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">Visual Showcase</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="h-[635px] flex items-center px-[70px] gap-12">
+            <!-- Left: Text Content (1/2) -->
+            <div class="w-1/2 flex flex-col justify-center">
+                <div class="mb-8">
+                    <div class="flex items-center mb-4">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">lightbulb</i>
+                        <span class="text-gray-500 text-xl font-medium">Core Insights</span>
+                    </div>
+                    <div class="text-[48px] font-bold primary-color leading-tight mb-6">
+                        深度洞察与<br/>关键发现
+                    </div>
+                    <div class="w-24 h-1.5 bg-accent rounded-full mb-8"></div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#003D82]">
+                        <div class="w-10 h-10 rounded-full bg-[#003D82] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <span class="text-[#003D82] font-bold">01</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold primary-color mb-2">关键点一</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">这里是关于关键点一的详细描述，文字精炼且具有说服力。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start bg-white p-5 rounded-xl shadow-sm border-l-4 border-[#0E9ED6]">
+                        <div class="w-10 h-10 rounded-full bg-[#0E9ED6] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <span class="text-[#0E9ED6] font-bold">02</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold primary-color mb-2">关键点二</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">这里是关于关键点二的详细描述，展示更多背景信息和数据支持。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: Image (1/2) -->
+            <div class="w-1/2">
+                <div class="image-container aspect-[4/3] relative">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="示例图片" class="w-full h-full object-cover">
+                    <div class="image-overlay">
+                        <div class="text-sm font-semibold opacity-80 uppercase tracking-wider mb-1">Visual Reference</div>
+                        <div class="text-xl font-bold">图片说明或关键结论文字</div>
+                    </div>
+                </div>
+                
+                <!-- Supporting Stats Below Image -->
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex items-center">
+                        <div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center mr-3">
+                            <i class="material-icons text-green-500">trending_up</i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-green-600">85%</div>
+                            <div class="text-xs text-gray-400">增长率</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm flex items-center">
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mr-3">
+                            <i class="material-icons text-blue-500">timer</i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-blue-600">2.4s</div>
+                            <div class="text-xs text-gray-400">平均响应</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

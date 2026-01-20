@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>目录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.content-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+.content-card:hover {
+    transform: translatey(-4px);
+    box-shadow: 0 8px 30px rgba(0, 61, 130, 0.12)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">目录</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">CONTENTS</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="px-[70px] py-12 flex h-[calc(720px-85px)]">
+            <!-- Left Section -->
+            <div class="w-2/5 pr-10 flex flex-col justify-center">
+                <div class="mb-8">
+                    <div class="text-[#003D82] text-[52px] font-bold leading-tight mb-4">
+                        2025年Q1<br/>销售分析
+                    </div>
+                    <div class="w-20 h-1 bg-accent rounded"></div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">analytics</i>
+                        <span class="text-gray-600 text-lg">数据分析维度</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-base">
+                            <span class="text-gray-700">分析项目</span>
+                            <span class="font-bold primary-color">7个</span>
+                        </div>
+                        <div class="flex items-center justify-between text-base">
+                            <span class="text-gray-700">核心指标</span>
+                            <span class="font-bold primary-color">12项</span>
+                        </div>
+                        <div class="flex items-center justify-between text-base">
+                            <span class="text-gray-700">图表类型</span>
+                            <span class="font-bold primary-color">5种</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Grid -->
+            <div class="w-3/5 pl-10 grid grid-cols-2 gap-5">
+                <!-- Card 1 -->
+                <div class="content-card p-5 border-l-4 border-[#003D82]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#003D82] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#003D82] text-2xl">dashboard</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">01</div>
+                            <div class="text-[20px] font-semibold primary-color">本季度销售概览</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="content-card p-5 border-l-4 border-[#0E9ED6]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#0E9ED6] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#0E9ED6] text-2xl">show_chart</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">02</div>
+                            <div class="text-[20px] font-semibold primary-color">销售趋势分析</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="content-card p-5 border-l-4 border-[#4CAF50]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#4CAF50] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#4CAF50] text-2xl">inventory_2</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">03</div>
+                            <div class="text-[20px] font-semibold primary-color">产品表现分析</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="content-card p-5 border-l-4 border-[#FF9800]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#FF9800] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#FF9800] text-2xl">location_on</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">04</div>
+                            <div class="text-[20px] font-semibold primary-color">区域市场分析</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="content-card p-5 border-l-4 border-[#9C27B0]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#9C27B0] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#9C27B0] text-2xl">store</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">05</div>
+                            <div class="text-[20px] font-semibold primary-color">渠道对比分析</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="content-card p-5 border-l-4 border-[#F44336]">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#F44336] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#F44336] text-2xl">target</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">06</div>
+                            <div class="text-[20px] font-semibold primary-color">目标完成情况</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 7 -->
+                <div class="content-card p-5 border-l-4 border-[#00BCD4] col-span-2">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-lg bg-[#00BCD4] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#00BCD4] text-2xl">lightbulb</i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm mb-1">07</div>
+                            <div class="text-[20px] font-semibold primary-color">结论与建议</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

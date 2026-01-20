@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>销售数据分析核心指标</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.kpi-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.kpi-card:hover {
+    transform: translatey(-5px);
+    box-shadow: 0 8px 30px rgba(0, 61, 130, 0.15)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide">
+        <!-- Header -->
+        <div class="h-[85px] px-[70px] flex items-center border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="w-1 h-10 bg-accent mr-4"></div>
+                <h1 class="text-[40px] font-bold primary-color">销售数据分析核心指标</h1>
+            </div>
+            <div class="ml-auto text-gray-400 text-lg">Key Performance Indicators</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="h-[635px] flex">
+            <!-- Left Section -->
+            <div class="w-2/5 px-[70px] flex flex-col justify-center">
+                <div class="mb-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-[#0E9ED6] text-3xl mr-3">analytics</i>
+                        <span class="text-gray-500 text-lg">KPI Dashboard</span>
+                    </div>
+                    <div class="text-[44px] font-bold primary-color leading-tight mb-5">
+                        五大核心<br/>指标体系
+                    </div>
+                    <div class="w-20 h-1 bg-accent rounded mb-6"></div>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start">
+                        <i class="material-icons text-[#003D82] mr-3 mt-1">check_circle</i>
+                        <span class="text-gray-600 text-[19px]">从销售规模到盈利能力的全维度监控</span>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="material-icons text-[#003D82] mr-3 mt-1">check_circle</i>
+                        <span class="text-gray-600 text-[19px]">销售效率与客户粘性的关键评估</span>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="material-icons text-[#003D82] mr-3 mt-1">check_circle</i>
+                        <span class="text-gray-600 text-[19px]">预测能力与资源配置的重要依据</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - KPI Cards -->
+            <div class="w-3/5 pr-[70px] pl-8 grid grid-cols-2 gap-5 pt-8 pb-8">
+                <!-- Card 1: Sales Performance -->
+                <div class="kpi-card p-5 border-t-4 border-[#003D82]">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-[#003D82] bg-opacity-10 flex items-center justify-center mr-3">
+                            <i class="material-icons text-[#003D82] text-2xl">show_chart</i>
+                        </div>
+                        <div>
+                            <div class="text-[22px] font-bold primary-color">销售业绩指标</div>
+                            <div class="text-gray-400 text-sm">Sales Performance</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">销售额</span>
+                            <i class="material-icons text-[#003D82] text-lg">trending_up</i>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">销售量</span>
+                            <i class="material-icons text-[#003D82] text-lg">shopping_cart</i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Efficiency Metrics -->
+                <div class="kpi-card p-5 border-t-4 border-[#0E9ED6]">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-[#0E9ED6] bg-opacity-10 flex items-center justify-center mr-3">
+                            <i class="material-icons text-[#0E9ED6] text-2xl">speed</i>
+                        </div>
+                        <div>
+                            <div class="text-[22px] font-bold primary-color">效率指标</div>
+                            <div class="text-gray-400 text-sm">Efficiency</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">成交率</span>
+                            <i class="material-icons text-[#0E9ED6] text-lg">done_all</i>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">客单价</span>
+                            <i class="material-icons text-[#0E9ED6] text-lg">payments</i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Cost Metrics -->
+                <div class="kpi-card p-5 border-t-4 border-[#4CAF50]">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-[#4CAF50] bg-opacity-10 flex items-center justify-center mr-3">
+                            <i class="material-icons text-[#4CAF50] text-2xl">account_balance</i>
+                        </div>
+                        <div>
+                            <div class="text-[22px] font-bold primary-color">成本指标</div>
+                            <div class="text-gray-400 text-sm">Cost Metrics</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">销售成本</span>
+                            <i class="material-icons text-[#4CAF50] text-lg">receipt_long</i>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">毛利率</span>
+                            <i class="material-icons text-[#4CAF50] text-lg">pie_chart</i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Customer Metrics -->
+                <div class="kpi-card p-5 border-t-4 border-[#FF9800]">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-[#FF9800] bg-opacity-10 flex items-center justify-center mr-3">
+                            <i class="material-icons text-[#FF9800] text-2xl">people</i>
+                        </div>
+                        <div>
+                            <div class="text-[22px] font-bold primary-color">客户指标</div>
+                            <div class="text-gray-400 text-sm">Customer</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 mt-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">客户满意度</span>
+                            <i class="material-icons text-[#FF9800] text-lg">sentiment_satisfied</i>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600 text-[18px]">复购率</span>
+                            <i class="material-icons text-[#FF9800] text-lg">repeat</i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5: Forecasting -->
+                <div class="kpi-card p-5 border-t-4 border-[#9C27B0] col-span-2">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 rounded-xl bg-[#9C27B0] bg-opacity-10 flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="material-icons text-[#9C27B0] text-2xl">query_stats</i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-[22px] font-bold primary-color mb-1">预测指标</div>
+                            <div class="text-gray-400 text-sm mb-2">Forecasting Metrics</div>
+                            <div class="flex items-center mt-3">
+                                <span class="text-gray-600 text-[18px] mr-4">销售预测准确率</span>
+                                <div class="flex items-center bg-[#9C27B0] bg-opacity-10 rounded-lg px-3 py-1">
+                                    <i class="material-icons text-[#9C27B0] text-sm mr-1">insights</i>
+                                    <span class="text-[#9C27B0] font-semibold text-[18px]">预测能力评估</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

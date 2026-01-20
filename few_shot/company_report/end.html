@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>感谢聆听</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <style>body {
+    font-family: "Noto Sans SC", sans-serif;
+    background: #f5f5f5
+    }
+.primary-color {
+    color: #003D82
+    }
+.accent-color {
+    color: #0E9ED6
+    }
+.bg-primary {
+    background-color: #003D82
+    }
+.bg-accent {
+    background-color: #0E9ED6
+    }
+.bg-slide {
+    background: linear-gradient(135deg, #E6F2FF 0%, #FFF 100%)
+    }
+.contact-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 61, 130, 0.08);
+    transition: all 0.3s ease
+    }
+.contact-card:hover {
+    transform: translatey(-5px);
+    box-shadow: 0 8px 30px rgba(0, 61, 130, 0.15)
+    }</style>
+<style>.material-icons {
+    width: 1em
+    }</style><style>.material-icons {
+    direction: ltr
+    }</style></head>
+<body>
+    <div class="ppt-slide bg-slide h-[720px]">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 w-1/3 h-full opacity-5">
+            <div class="absolute top-20 right-20 w-96 h-96 rounded-full bg-[#003D82]"></div>
+            <div class="absolute bottom-20 right-40 w-64 h-64 rounded-full bg-[#0E9ED6]"></div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="relative z-10 h-full flex">
+            <!-- Left Section -->
+            <div class="w-3/5 pl-[70px] pr-8 flex flex-col justify-center">
+                <div class="mb-8">
+                    <div class="text-[#0E9ED6] text-[20px] font-medium mb-4">THANK YOU</div>
+                    <h1 class="text-[68px] font-bold primary-color leading-none mb-6">
+                        感谢聆听
+                    </h1>
+                    <div class="w-32 h-1 bg-accent rounded mb-8"></div>
+                    <div class="text-gray-600 text-[24px] leading-relaxed">
+                        数据驱动决策，洞察业务增长<br/>
+                        期待与您的进一步交流
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4 mt-8">
+                    <div class="w-12 h-12 rounded-lg bg-[#003D82] bg-opacity-10 flex items-center justify-center">
+                        <i class="material-icons text-[#003D82] text-2xl">business</i>
+                    </div>
+                    <div>
+                        <div class="text-gray-500 text-[16px]">汇报人</div>
+                        <div class="text-[#003D82] font-bold text-[22px]">AutoGLM</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Section - Contact Info -->
+            <div class="w-2/5 pr-[70px] pl-8 flex flex-col justify-center">
+                <div class="space-y-4">
+                    <div class="contact-card p-5 border-l-4 border-[#003D82]">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-[#003D82] flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="material-icons text-white text-xl">email</i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-[16px] mb-1">电子邮箱</div>
+                                <div class="text-[#003D82] font-semibold text-[20px]">contact@autoglm.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card p-5 border-l-4 border-[#0E9ED6]">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-[#0E9ED6] flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="material-icons text-white text-xl">phone</i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-[16px] mb-1">联系电话</div>
+                                <div class="text-[#0E9ED6] font-semibold text-[20px]">+86 138-0000-0000</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card p-5 border-l-4 border-[#4CAF50]">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-[#4CAF50] flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="material-icons text-white text-xl">location_on</i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-[16px] mb-1">公司地址</div>
+                                <div class="text-[#4CAF50] font-semibold text-[20px]">北京市海淀区科技园</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card p-5 border-l-4 border-[#FF9800]">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-[#FF9800] flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="material-icons text-white text-xl">language</i>
+                            </div>
+                            <div>
+                                <div class="text-gray-400 text-[16px] mb-1">官方网站</div>
+                                <div class="text-[#FF9800] font-semibold text-[20px]">www.autoglm.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
