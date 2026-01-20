@@ -30,6 +30,33 @@ def load_prompt(name):
     with open(path, 'r', encoding='utf-8') as f:
         return f.read().strip()
 
+# Background task for cleaning up old uploads
+def cleanup_old_uploads(folder, timeout_seconds=3600):
+    """Delete files older than timeout_seconds in the given folder."""
+    while True:
+        try:
+            now = time.time()
+            for filename in os.listdir(folder):
+                file_path = os.path.join(folder, filename)
+                if os.path.isfile(file_path):
+                    if now - os.path.getmtime(file_path) > timeout_seconds:
+                        try:
+                            os.remove(file_path)
+                            print(f"Cleaned up old upload: {file_path}")
+                        except Exception as e:
+                            print(f"Error deleting {file_path}: {e}")
+        except Exception as e:
+            print(f"Error in cleanup task: {e}")
+        time.sleep(600) # Run every 10 minutes
+
+# Start cleanup thread
+cleanup_thread = threading.Thread(
+    target=cleanup_old_uploads, 
+    args=(UPLOAD_FOLDER, 3600), # 1 hour timeout
+    daemon=True
+)
+cleanup_thread.start()
+
 # Helper to get reference HTML from request data
 def get_reference_html(data):
     """
@@ -144,6 +171,20 @@ def get_lang_instruction(lang):
 def index():
     return render_template('index.html')
 
+# Global dictionary to track running tasks
+active_tasks = {}
+
+@app.route('/stop_generation', methods=['POST'])
+def stop_generation():
+    topic = request.json.get('topic')
+    if not topic:
+        return jsonify({"error": "Topic is required"}), 400
+    
+    if topic in active_tasks:
+        active_tasks[topic]['stop_event'].set()
+        return jsonify({"message": "Stop signal sent"})
+    return jsonify({"message": "Task not found or already completed"}), 404
+
 @app.route('/stream_generate_ppt')
 def stream_generate_ppt():
     topic = request.args.get('topic', '')
@@ -156,6 +197,8 @@ def stream_generate_ppt():
         return jsonify({"error": "Topic is required"}), 400
 
     log_queue = queue.Queue()
+    stop_event = asyncio.Event()
+    active_tasks[topic] = {'stop_event': stop_event}
 
     def generate():
         # Run the generation in a separate thread to allow streaming logs
@@ -175,7 +218,8 @@ def stream_generate_ppt():
                     language=language,
                     log_queue=log_queue,
                     pdf_paths=pdf_paths,
-                    enable_search=enable_search
+                    enable_search=enable_search,
+                    stop_event=stop_event
                 ))
                 result_container["data"] = res
             except Exception as e:
@@ -191,21 +235,31 @@ def stream_generate_ppt():
             try:
                 message = log_queue.get(timeout=300) # 5 min timeout
                 if message == "STOP_SIGNAL":
+                    if topic in active_tasks:
+                        del active_tasks[topic]
                     if result_container["error"]:
                         yield f"data: {json.dumps({'type': 'error', 'content': result_container['error']})}\n\n"
                     else:
                         # Sanitize result to send only necessary serializable data
                         res_data = result_container["data"]
-                        safe_result = {
-                            "pptx_path": res_data.get("pptx_path", ""),
-                            "pdf_path": res_data.get("pdf_path", ""),
-                            "output_dir": res_data.get("output_dir", "")
-                        }
-                        yield f"data: {json.dumps({'type': 'complete', 'result': safe_result})}\n\n"
+                        if res_data is None: # Stopped
+                             yield f"data: {json.dumps({'type': 'error', 'content': 'Generation stopped by user'})}\n\n"
+                        else:
+                            safe_result = {
+                                "pptx_path": res_data.get("pptx_path", ""),
+                                "pdf_path": res_data.get("pdf_path", ""),
+                                "output_dir": res_data.get("output_dir", "")
+                            }
+                            yield f"data: {json.dumps({'type': 'complete', 'result': safe_result})}\n\n"
                     break
                 else:
-                    yield f"data: {json.dumps({'type': 'log', 'content': str(message)})}\n\n"
+                    if isinstance(message, dict):
+                        yield f"data: {json.dumps(message)}\n\n"
+                    else:
+                        yield f"data: {json.dumps({'type': 'log', 'content': str(message)})}\n\n"
             except queue.Empty:
+                if topic in active_tasks:
+                    del active_tasks[topic]
                 yield f"data: {json.dumps({'type': 'error', 'content': 'Generation timed out'})}\n\n"
                 break
 

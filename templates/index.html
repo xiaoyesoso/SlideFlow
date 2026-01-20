@@ -70,10 +70,31 @@
             0% { background-color: #3b82f6; }
             50%, 100% { background-color: rgba(59, 130, 246, 0.2); }
         }
+
+        /* 预览容器样式 */
+        .preview-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: #f3f4f6;
+            overflow: hidden;
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+        .preview-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1280px;
+            height: 720px;
+            transform-origin: top left;
+            border: none;
+            background: white;
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="bg-gray-50 min-h-screen text-gray-800">
-    <div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="max-w-7xl mx-auto py-12 px-4">
         <div class="flex justify-end mb-4">
             <div class="inline-flex rounded-md shadow-sm" role="group">
                 <button type="button" id="lang-zh" class="px-4 py-2 text-sm font-medium text-blue-600 bg-white border border-gray-200 rounded-l-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 active-lang">
@@ -154,20 +175,82 @@
 
             <!-- Progress Section (Hidden initially) -->
             <div id="progress-section" class="hidden p-8 border-t border-gray-100 bg-gray-50">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-bold text-gray-900 flex items-center">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center">
                         <span id="ui-progress-title" class="mr-3">正在为您精心制作中...</span>
                         <div class="dot-flashing"></div>
                     </h2>
-                    <span id="progress-status" class="text-sm font-medium text-blue-600">初始化...</span>
+                    <div class="flex items-center space-x-4">
+                        <span id="progress-status" class="text-sm font-medium text-blue-600">初始化...</span>
+                        <button id="stop-btn" class="flex items-center px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition-colors text-sm font-bold shadow-sm">
+                            <i class="material-icons text-sm mr-1">stop</i>
+                            <span id="ui-btn-stop">停止</span>
+                        </button>
+                    </div>
                 </div>
                 
-                <div id="log-console" class="log-container mb-6">
-                    <div class="log-entry log-info" id="ui-wait-start">等待开始...</div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column: Logs -->
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center mb-3">
+                            <i class="material-icons text-gray-500 mr-2 text-sm">terminal</i>
+                            <span class="text-sm font-bold text-gray-700 uppercase tracking-wider">执行日志</span>
+                        </div>
+                        <div id="log-console" class="log-container h-[600px] shadow-inner">
+                            <div class="log-entry log-info" id="ui-wait-start">等待开始...</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Previews -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- HD Images Section -->
+                        <div id="hd-images-section" class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hidden">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 id="ui-hd-images-title" class="text-md font-bold text-gray-800 flex items-center">
+                                    <i class="material-icons text-blue-500 mr-2">image</i>
+                                    <span id="ui-label-hd-images">搜集到的高清素材</span>
+                                </h3>
+                                <div class="flex items-center space-x-2" id="hd-pagination">
+                                    <button id="hd-prev" class="p-1 hover:bg-gray-100 rounded disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <i class="material-icons">chevron_left</i>
+                                    </button>
+                                    <span id="hd-page-info" class="text-xs font-medium text-gray-500">1 / 1</span>
+                                    <button id="hd-next" class="p-1 hover:bg-gray-100 rounded disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <i class="material-icons">chevron_right</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="hd-images-grid" class="grid grid-cols-2 gap-4">
+                                <!-- Images will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- HTML Preview Section -->
+                        <div id="html-preview-section" class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hidden">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 id="ui-html-preview-title" class="text-md font-bold text-gray-800 flex items-center">
+                                    <i class="material-icons text-purple-500 mr-2">web</i>
+                                    <span id="ui-label-html-preview">实时生成预览</span>
+                                </h3>
+                                <div class="flex items-center space-x-2" id="html-pagination">
+                                    <button id="html-prev" class="p-1 hover:bg-gray-100 rounded disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <i class="material-icons">chevron_left</i>
+                                    </button>
+                                    <span id="html-page-info" class="text-xs font-medium text-gray-500">Slide 1 / 1</span>
+                                    <button id="html-next" class="p-1 hover:bg-gray-100 rounded disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <i class="material-icons">chevron_right</i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="html-preview-container">
+                                <!-- Sorted HTML previews will be added here -->
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Result Links (Hidden initially) -->
-                <div id="result-section" class="hidden space-y-4">
+                <div id="result-section" class="hidden mt-8 p-6 bg-green-50 rounded-xl border border-green-100">
                     <h3 id="ui-result-title" class="text-md font-bold text-gray-800">✨ 制作完成！请下载您的文件：</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <a id="download-pptx" href="#" target="_blank" class="flex items-center justify-center p-4 bg-orange-50 border border-orange-200 rounded-xl hover:bg-orange-100 transition-all text-orange-700 font-bold">
@@ -214,6 +297,7 @@
                 dlPdf: '下载 PDF',
                 dlZip: '下载 HTML 源码',
                 btnRestart: '制作另一个 PPT',
+                stopMsg: '已停止制作',
                 alertTopic: '请输入 PPT 主题',
                 uploadSuccess: '文件上传成功',
                 selected: '已选择',
@@ -228,7 +312,10 @@
                 optUni: '大学课题项目演讲',
                 optMath: '初中一年级数学',
                 optEng: '小学一年级英语',
-                optTraffic: '交通法规培训'
+                optTraffic: '交通法规培训',
+                labelHdImages: '搜集到的高清素材',
+                labelHtmlPreview: '实时生成预览',
+                btnStop: '停止'
             },
             en: {
                 title: 'AI PPT Generator',
@@ -250,6 +337,7 @@
                 dlPdf: 'Download PDF',
                 dlZip: 'Download HTML Source',
                 btnRestart: 'Create Another PPT',
+                stopMsg: 'Generation stopped',
                 alertTopic: 'Please enter a PPT topic',
                 uploadSuccess: 'File uploaded successfully',
                 selected: 'Selected',
@@ -264,7 +352,10 @@
                 optUni: 'University Project',
                 optMath: 'Junior High Math',
                 optEng: 'Primary School English',
-                optTraffic: 'Traffic Rules Training'
+                optTraffic: 'Traffic Rules Training',
+                labelHdImages: 'Collected HD Assets',
+                labelHtmlPreview: 'Real-time HTML Preview',
+                btnStop: 'Stop'
             }
         };
 
@@ -299,6 +390,9 @@
             document.getElementById('opt-math').textContent = t.optMath;
             document.getElementById('opt-eng').textContent = t.optEng;
             document.getElementById('opt-traffic').textContent = t.optTraffic;
+            document.getElementById('ui-label-hd-images').textContent = t.labelHdImages;
+            document.getElementById('ui-label-html-preview').textContent = t.labelHtmlPreview;
+            document.getElementById('ui-btn-stop').textContent = t.btnStop;
 
             // Update language toggle styles
             if (currentLang === 'zh') {
@@ -336,8 +430,40 @@
         const resultSection = document.getElementById('result-section');
         const statusText = document.getElementById('progress-status');
         const restartBtn = document.getElementById('restart-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const hdImagesSection = document.getElementById('hd-images-section');
+        const hdImagesGrid = document.getElementById('hd-images-grid');
+        const htmlPreviewSection = document.getElementById('html-preview-section');
+        const htmlPreviewContainer = document.getElementById('html-preview-container');
 
         let uploadedFiles = [];
+        let currentEventSource = null;
+        let htmlPages = {}; // Store HTML content by page index
+        let hdImages = []; // Store all HD image URLs
+        let hdCurrentPage = 0;
+        let htmlCurrentPage = 0;
+        const HD_PAGE_SIZE = 4;
+
+        function appendLog(message) {
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            if (message.includes('✅') || message.includes('Success')) {
+                entry.classList.add('log-success');
+            } else if (message.includes('❌') || message.includes('Error') || message.includes('异常') || message.includes('失败')) {
+                entry.classList.add('log-error');
+            } else if (message.includes('⚠️') || message.includes('Warning')) {
+                entry.classList.add('log-warning');
+            } else if (message.includes('🚀') || message.includes('Step')) {
+                entry.classList.add('log-header');
+            } else {
+                entry.classList.add('log-info');
+            }
+            
+            entry.textContent = message;
+            logConsole.appendChild(entry);
+            logConsole.scrollTop = logConsole.scrollHeight;
+        }
 
         // File Selection Handling
         pdfUpload.addEventListener('change', (e) => {
@@ -376,33 +502,146 @@
             }
         });
 
-        function appendLog(message) {
-            const div = document.createElement('div');
-            div.className = 'log-entry';
+        function renderHdImages() {
+            hdImagesGrid.innerHTML = '';
+            const start = hdCurrentPage * HD_PAGE_SIZE;
+            const end = start + HD_PAGE_SIZE;
+            const pageImages = hdImages.slice(start, end);
+
+            pageImages.forEach(url => {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'relative group rounded-lg overflow-hidden border border-gray-200 bg-gray-100 aspect-video shadow-sm';
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.className = 'w-full h-full object-cover';
+                img.loading = 'lazy';
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center';
+                overlay.innerHTML = `<a href="${url}" target="_blank" class="p-2 bg-white rounded-full text-gray-900 shadow-md"><i class="material-icons">open_in_new</i></a>`;
+                
+                imgContainer.appendChild(img);
+                imgContainer.appendChild(overlay);
+                hdImagesGrid.appendChild(imgContainer);
+            });
+
+            // Update pagination UI
+            const totalPages = Math.max(1, Math.ceil(hdImages.length / HD_PAGE_SIZE));
+            document.getElementById('hd-page-info').textContent = `${hdCurrentPage + 1} / ${totalPages}`;
+            document.getElementById('hd-prev').disabled = hdCurrentPage === 0;
+            document.getElementById('hd-next').disabled = hdCurrentPage >= totalPages - 1;
+        }
+
+        function renderHtmlPreview() {
+            const container = document.getElementById('html-preview-container');
+            container.innerHTML = '';
             
-            // Apply styling based on keywords
-            if (message.includes('--- Node') || message.includes('STARTING') || message.includes('COMPLETED')) {
-                div.className += ' log-header';
-            } else if (message.includes('success') || message.includes('Done') || message.includes('successfully')) {
-                div.className += ' log-success';
-            } else if (message.includes('Error') || message.includes('failed')) {
-                div.className += ' log-error';
-            } else if (message.includes('Warning')) {
-                div.className += ' log-warning';
-            } else {
-                div.className += ' log-info';
+            const sortedIndices = Object.keys(htmlPages).map(Number).sort((a, b) => a - b);
+            if (sortedIndices.length === 0) return;
+
+            // Ensure current page is within bounds
+            if (htmlCurrentPage >= sortedIndices.length) htmlCurrentPage = sortedIndices.length - 1;
+            if (htmlCurrentPage < 0) htmlCurrentPage = 0;
+
+            const pageIdx = sortedIndices[htmlCurrentPage];
+            const html = htmlPages[pageIdx];
+
+            const slideContainer = document.createElement('div');
+            slideContainer.className = 'bg-white border border-gray-200 rounded-lg overflow-hidden shadow-md flex flex-col';
+            
+            const header = document.createElement('div');
+            header.className = 'bg-gray-50 px-4 py-2 border-b border-gray-200 flex justify-between items-center';
+            header.innerHTML = `<span class="text-xs font-bold text-gray-500 uppercase">Slide ${pageIdx}</span>`;
+            
+            const previewWrapper = document.createElement('div');
+            previewWrapper.className = 'preview-wrapper flex-grow';
+            
+            const iframe = document.createElement('iframe');
+            iframe.className = 'preview-content';
+            iframe.srcdoc = html;
+            iframe.setAttribute('scrolling', 'no');
+            
+            previewWrapper.appendChild(iframe);
+            slideContainer.appendChild(header);
+            slideContainer.appendChild(previewWrapper);
+            container.appendChild(slideContainer);
+
+            // Calculate scale to fit container
+            function updateScale() {
+                const wrapperWidth = previewWrapper.offsetWidth;
+                const wrapperHeight = previewWrapper.offsetHeight;
+                if (wrapperWidth === 0 || wrapperHeight === 0) return;
+                
+                const scale = Math.min(wrapperWidth / 1280, wrapperHeight / 720);
+                iframe.style.transform = `scale(${scale})`;
+                
+                // Center the scaled iframe
+                const offsetX = (wrapperWidth - 1280 * scale) / 2;
+                const offsetY = (wrapperHeight - 720 * scale) / 2;
+                iframe.style.left = `${offsetX}px`;
+                iframe.style.top = `${offsetY}px`;
             }
 
-            // Simple text formatting
-            div.textContent = message;
-            logConsole.appendChild(div);
-            logConsole.scrollTop = logConsole.scrollHeight;
+            // Observer for resize
+            const ro = new ResizeObserver(() => updateScale());
+            ro.observe(previewWrapper);
             
-            // Update status text
-            if (message.includes('Node')) {
-                statusText.textContent = message.split('Node')[1].split(':')[0].trim();
-            }
+            // Initial scale
+            setTimeout(updateScale, 50);
+
+            // Update pagination UI
+            const totalPages = sortedIndices.length;
+            document.getElementById('html-page-info').textContent = `Slide ${htmlCurrentPage + 1} / ${totalPages}`;
+            document.getElementById('html-prev').disabled = htmlCurrentPage === 0;
+            document.getElementById('html-next').disabled = htmlCurrentPage >= totalPages - 1;
         }
+
+        function updateHtmlPreview(index, html) {
+            htmlPreviewSection.classList.remove('hidden');
+            htmlPages[index] = html;
+            
+            // When a new page arrives, if we were at the end, maybe jump to it
+            const sortedIndices = Object.keys(htmlPages).map(Number).sort((a, b) => a - b);
+            if (htmlCurrentPage === Math.max(0, sortedIndices.length - 2)) {
+                htmlCurrentPage = sortedIndices.length - 1;
+            }
+            renderHtmlPreview();
+        }
+
+        function addHdImage(url) {
+            hdImagesSection.classList.remove('hidden');
+            hdImages.push(url);
+            renderHdImages();
+        }
+
+        // Pagination Event Listeners
+        document.getElementById('hd-prev').addEventListener('click', () => {
+            if (hdCurrentPage > 0) {
+                hdCurrentPage--;
+                renderHdImages();
+            }
+        });
+        document.getElementById('hd-next').addEventListener('click', () => {
+            if ((hdCurrentPage + 1) * HD_PAGE_SIZE < hdImages.length) {
+                hdCurrentPage++;
+                renderHdImages();
+            }
+        });
+
+        document.getElementById('html-prev').addEventListener('click', () => {
+            if (htmlCurrentPage > 0) {
+                htmlCurrentPage--;
+                renderHtmlPreview();
+            }
+        });
+        document.getElementById('html-next').addEventListener('click', () => {
+            const sortedIndices = Object.keys(htmlPages).map(Number).sort((a, b) => a - b);
+            if (htmlCurrentPage < sortedIndices.length - 1) {
+                htmlCurrentPage++;
+                renderHtmlPreview();
+            }
+        });
 
         async function startGeneration() {
             const topic = topicInput.value.trim();
@@ -415,6 +654,9 @@
             // UI Switch
             generateBtn.disabled = true;
             progressSection.classList.remove('hidden');
+            document.getElementById('ui-progress-title').textContent = t.progressTitle;
+            document.querySelector('.dot-flashing').classList.remove('hidden');
+            stopBtn.classList.remove('hidden');
             logConsole.innerHTML = `<div class="log-entry log-info">${t.uploadingMsg}</div>`;
             resultSection.classList.add('hidden');
             
@@ -442,37 +684,45 @@
                 params.append('language', currentLang); // Pass language to backend
                 pdfPaths.forEach(path => params.append('pdf_paths', path));
 
-                const eventSource = new EventSource(`/stream_generate_ppt?${params.toString()}`);
+                currentEventSource = new EventSource(`/stream_generate_ppt?${params.toString()}`);
                 
                 let isCompleted = false;
 
-                eventSource.onmessage = (event) => {
+                currentEventSource.onmessage = (event) => {
                     const data = JSON.parse(event.data);
                     
                     if (data.type === 'log') {
                         appendLog(data.content);
+                    } else if (data.type === 'hd_image') {
+                        addHdImage(data.content);
+                    } else if (data.type === 'html_preview') {
+                        updateHtmlPreview(data.index, data.content);
                     } else if (data.type === 'complete') {
                         isCompleted = true;
                         appendLog(t.completeMsg);
                         statusText.textContent = t.nodeComplete;
-                        eventSource.close();
+                        document.querySelector('.dot-flashing').classList.add('hidden');
+                        stopBtn.classList.add('hidden');
+                        currentEventSource.close();
                         showResults(data.result);
                     } else if (data.type === 'error') {
                         isCompleted = true;
                         appendLog(`❌ ${t.nodeError}: ${data.content}`);
                         statusText.textContent = t.nodeError;
-                        eventSource.close();
+                        document.querySelector('.dot-flashing').classList.add('hidden');
+                        stopBtn.classList.add('hidden');
+                        currentEventSource.close();
                         generateBtn.disabled = false;
                     }
                 };
 
-                eventSource.onerror = (err) => {
+                currentEventSource.onerror = (err) => {
                     if (!isCompleted) {
                         console.error('SSE Error:', err);
                         appendLog(t.connError);
                         generateBtn.disabled = false;
                     }
-                    eventSource.close();
+                    currentEventSource.close();
                 };
 
             } catch (error) {
@@ -490,11 +740,50 @@
         }
 
         generateBtn.addEventListener('click', startGeneration);
+        
+        stopBtn.addEventListener('click', async () => {
+            const topic = topicInput.value.trim();
+            if (!topic || !currentEventSource) return;
+            
+            try {
+                const resp = await fetch('/stop_generation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topic: topic })
+                });
+                const result = await resp.json();
+                appendLog(`🛑 ${result.message}`);
+                
+                // UI feedback for stopping
+                const t = translations[currentLang];
+                document.getElementById('ui-progress-title').textContent = t.stopMsg;
+                document.querySelector('.dot-flashing').classList.add('hidden');
+                statusText.textContent = t.nodeComplete;
+                stopBtn.classList.add('hidden');
+
+                if (currentEventSource) {
+                    currentEventSource.close();
+                    currentEventSource = null;
+                }
+                generateBtn.disabled = false;
+            } catch (error) {
+                appendLog(`❌ 停止失败: ${error.message}`);
+            }
+        });
+
         restartBtn.addEventListener('click', () => {
             progressSection.classList.add('hidden');
+            hdImagesSection.classList.add('hidden');
+            hdImagesGrid.innerHTML = '';
+            htmlPreviewSection.classList.add('hidden');
+            htmlPreviewContainer.innerHTML = '';
+            htmlPages = {};
             topicInput.value = '';
             fileList.textContent = '';
             uploadedFiles = [];
+            hdImages = [];
+            hdCurrentPage = 0;
+            htmlCurrentPage = 0;
         });
     </script>
 </body>

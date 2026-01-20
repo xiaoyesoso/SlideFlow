@@ -43,9 +43,10 @@ if not logger.handlers:
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 
-def stream_log(state: Dict[str, Any], message: str):
+def stream_log(state: Dict[str, Any], message: Any):
     """Logs to the standard logger and the state's log_queue if provided."""
-    logger.info(message)
+    if isinstance(message, str):
+        logger.info(message)
     log_queue = state.get('log_queue')
     if log_queue:
         try:
@@ -639,6 +640,9 @@ async def image_search_node(state: PPTState):
                 } 
                 for r in results if r.get('image')
             ]
+            for img in page['images']:
+                stream_log(state, f"IMAGE_ASSET: {img['url']}")
+                stream_log(state, {"type": "hd_image", "content": img['url']})
             stream_log(state, f"Found {len(page['images'])} HD images")
         except Exception as e:
             stream_log(state, f"HD image search failed for {query}: {e}")
@@ -741,6 +745,7 @@ async def html_generation_node(state: PPTState):
             html = html.strip()
             # 记录生成的 HTML 内容，以便流式输出捕获
             stream_log(state, f"--- Generated HTML for Page {index+1} ---\n{html}\n--- End of HTML for Page {index+1} ---")
+            stream_log(state, {"type": "html_preview", "index": index + 1, "content": html})
             
             # Save to disk
             if html_dir:
@@ -844,7 +849,7 @@ def create_ppt_graph():
     return workflow.compile()
 
 # Run the graph
-async def run_ppt_generation(topic: str, template_name: str, language: str = 'zh', log_queue: Any = None, pdf_paths: List[str] = None, enable_search: bool = True):
+async def run_ppt_generation(topic: str, template_name: str, language: str = 'zh', log_queue: Any = None, pdf_paths: List[str] = None, enable_search: bool = True, stop_event: asyncio.Event = None):
     # Dummy state for initial logging before initial_state is fully populated
     pre_state = {"log_queue": log_queue}
     
@@ -895,6 +900,11 @@ async def run_ppt_generation(topic: str, template_name: str, language: str = 'zh
     try:
         final_state = initial_state
         async for event in graph.astream(initial_state, stream_mode="updates"):
+            # Check for stop signal
+            if stop_event and stop_event.is_set():
+                stream_log(initial_state, "!!! Stop signal received, terminating workflow !!!")
+                return None
+
             # Each event is a dict where key is node name and value is the updated state fragment
             node_name = list(event.keys())[0]
             update = event[node_name]
