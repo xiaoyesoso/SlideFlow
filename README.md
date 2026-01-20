@@ -1,5 +1,7 @@
 # SlideFlow - High-Quality Automated PPT Generation System
 
+English | [简体中文](README_zh.md)
+
 SlideFlow is an automated PPT generation system driven by LangGraph workflows. Based on a user-provided topic, it performs deep web searches to gather real-time content, combines it with pre-defined HTML templates, and ultimately generates visually expressive PPTX files with **editable elements**.
 
 ## 🚀 Core Features
