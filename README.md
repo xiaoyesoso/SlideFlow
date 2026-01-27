@@ -38,25 +38,24 @@ The system is divided into several core modules:
 Defines six core nodes using LangGraph:
 - `search_outline`: Generates the initial outline.
 - `chapter_content`: Performs deep search for chapters and generates detailed page content.
-- `image_search`: Automatically matches high-definition illustrations and retrieves aspect ratio info.
-- `html_generation`: Generates slide web pages based on Tailwind CSS templates.
+- `page_generation`: Orchestrates parallel image search and HTML generation for each page.
 - `pdf_synthesis`: Converts HTML to high-precision PDF using Playwright.
 - `html_to_pptx`: Directly converts web elements into the final PPTX.
 
-### 2. HTML to PPTX Conversion ([utils/html_to_ppt.py](utils/html_to_ppt.py))
+### 2. HTML to PPTX Conversion ([core/utils/html_to_ppt.py](core/utils/html_to_ppt.py))
 One of the core technical highlights, implementing:
 - **Element Extraction**: Distinguishes between background, images, and text blocks.
 - **Icon Merging**: Resolves the issue of split icon characters in PDF/HTML.
 - **Background Erasure**: Automatically erases text and foreground images when generating background images to prevent ghosting in the PPT.
 - **Font Matching**: Automatically maps web fonts to appropriate local fonts (e.g., Noto Sans SC).
 
-### 3. Server Side ([ppt_generator_service.py](ppt_generator_service.py))
+### 3. Server Side ([main.py](main.py))
 Flask-based API service supporting:
 - `generate_full_ppt_stream`: Streaming generation interface.
 - Dynamic template loading.
 - Unified task folder management.
 
-### 4. Frontend Interaction Layer ([static/js/app.js](static/js/app.js))
+### 4. Frontend Interaction Layer ([web/static/js/app.js](web/static/js/app.js))
 The frontend is built with vanilla JavaScript for maximum performance and zero build-step overhead. Core technologies include:
 - **SSE Communication**: Uses `EventSource` for unidirectional streaming, receiving real-time progress updates, image URLs, and HTML content from the backend.
 - **State Machine Synchronization**: Maintains a client-side state machine that mirrors the backend LangGraph nodes, ensuring the UI timeline stays perfectly in sync with execution.
@@ -103,7 +102,7 @@ Then edit `config/config.json`:
 Run the Flask service:
 
 ```bash
-python ppt_generator_service.py
+python main.py
 ```
 
 Once started, access the service at: `http://localhost:5001`
@@ -111,26 +110,25 @@ Once started, access the service at: `http://localhost:5001`
 ## 📂 Project Structure
 
 ```text
-├── few_shot/          # PPT template library (HTML/CSS), supports extensions
-│   ├── traffic_rules/     # Traffic rules template
-│   ├── company_report/    # Company report template
-│   ├── academic_report/   # Academic report template
-│   └── work_summary/      # Work summary template
-├── prompts/           # LLM prompts for each workflow node
+├── assets/
+│   ├── templates/      # PPT template library (HTML/CSS), supports extensions
+│   └── prompts/        # LLM prompts for each workflow node
 ├── core/
-│   └── ppt_graph.py   # LangGraph workflow definition logic
-├── utils/
-│   ├── html_to_pdf.py # HTML to PDF tool
-│   ├── html_to_ppt.py # HTML to PPTX core conversion logic
-│   ├── pdf_utils.py   # PDF text extraction tool
-│   ├── vector_utils.py # Vector search & Milvus Lite management
-│   └── optimize_target.py # Content optimization logic
-├── tests/             # Unit and integration tests
+│   ├── nodes/          # LangGraph workflow node implementations
+│   ├── utils/          # Core utility functions (PDF, PPT, Vector Search, etc.)
+│   ├── ppt_graph.py    # LangGraph workflow definition logic
+│   └── state.py        # State management and AsyncOpenAI client
+├── routes/             # Flask blueprints for API routes
+├── web/
+│   ├── static/         # Frontend static assets (CSS, JS)
+│   └── templates/      # Frontend HTML templates
+├── tests/              # Unit and integration tests
 ├── config/
-│   └── config.json    # API configuration
-├── templates/
-│   └── index.html     # Frontend Web interface
-└── ppt_generator_service.py # Flask API entry point
+│   └── config.json     # API configuration
+├── output/             # Generated PPT/PDF files
+├── uploads/            # Temporary storage for uploaded PDFs
+├── main.py             # Flask API entry point
+└── requirements.txt    # Python dependencies
 ```
 
 ## 🌍 Multi-language Support

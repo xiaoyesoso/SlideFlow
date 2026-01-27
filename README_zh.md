@@ -35,28 +35,27 @@ SlideFlow 是一个基于 LangGraph 工作流驱动的自动化 PPT 生成系统
 系统主要分为以下几个核心模块：
 
 ### 1. 流程编排 ([core/ppt_graph.py](core/ppt_graph.py))
-使用 LangGraph 定义了六个核心节点：
+使用 LangGraph 定义了核心节点：
 - `search_outline`: 生成初步大纲。
 - `chapter_content`: 对章节进行深度搜索并生成详细页面内容。
-- `image_search`: 自动匹配高清插图并获取比例信息。
-- `html_generation`: 基于 Tailwind CSS 模板生成幻灯片网页。
+- `page_generation`: 调度每页的并行图片搜索与 HTML 生成。
 - `pdf_synthesis`: 使用 Playwright 将 HTML 转换为高精度 PDF。
 - `html_to_pptx`: 将网页元素直接转换为最终的 PPTX。
 
-### 2. HTML 到 PPTX 转换 ([utils/html_to_ppt.py](utils/html_to_ppt.py))
+### 2. HTML 到 PPTX 转换 ([core/utils/html_to_ppt.py](core/utils/html_to_ppt.py))
 这是系统的核心技术点之一，实现了：
 - **元素提取**：区分背景、图片和文本块。
 - **图标合并**：解决 PDF/HTML 中图标字符被拆分的问题。
 - **背景擦除**：在生成背景图时自动擦除文本和前景图，防止 PPT 中出现重影。
 - **字体匹配**：自动将 Web 字体映射到合适的本地字体（如 Noto Sans SC）。
 
-### 3. 服务端 ([ppt_generator_service.py](ppt_generator_service.py))
+### 3. 服务端 ([main.py](main.py))
 基于 Flask 的 API 服务，支持：
 - `generate_full_ppt_stream`: 流式生成接口。
 - 动态模板加载。
 - 统一的任务文件夹管理。
 
-### 4. 前端交互层 ([static/js/app.js](static/js/app.js))
+### 4. 前端交互层 ([web/static/js/app.js](web/static/js/app.js))
 系统前端采用原生 JavaScript 构建，无需复杂的框架安装，核心技术栈包括：
 - **SSE 通信**：通过 `EventSource` 实现单向流式数据传输，实时接收后端的生成进度、图片 URL 和 HTML 内容。
 - **状态机同步**：前端维护一套与后端 LangGraph 对应的状态机，确保 UI 上的时间轴与后台执行节点完全同步。
@@ -103,7 +102,7 @@ cp config/config.json.example config/config.json
 运行 Flask 服务：
 
 ```bash
-python ppt_generator_service.py
+python main.py
 ```
 
 服务启动后，在浏览器中访问：`http://localhost:5001`
@@ -111,26 +110,25 @@ python ppt_generator_service.py
 ## 📂 项目结构
 
 ```text
-├── few_shot/          # PPT 模板库（HTML/CSS），支持多模板扩展
-│   ├── traffic_rules/     # 交规模板
-│   ├── company_report/    # 公司报告模板
-│   ├── academic_report/   # 学术报告模板
-│   └── work_summary/      # 述职报告模板
-├── prompts/           # 各个工作流节点的 LLM 提示词
+├── assets/
+│   ├── templates/      # PPT 模板库（HTML/CSS），支持多模板扩展
+│   └── prompts/        # 各个工作流节点的 LLM 提示词
 ├── core/
-│   └── ppt_graph.py   # LangGraph 工作流定义核心逻辑
-├── utils/
-│   ├── html_to_pdf.py # 网页转 PDF 工具
-│   ├── html_to_ppt.py # HTML 转 PPTX 核心转换逻辑
-│   ├── pdf_utils.py   # PDF 文本提取工具
-│   ├── vector_utils.py # 向量搜索与 Milvus Lite 管理
-│   └── optimize_target.py # 内容优化逻辑
-├── tests/             # 单元测试与集成测试脚本
+│   ├── nodes/          # LangGraph 工作流节点实现
+│   ├── utils/          # 核心工具函数（PDF、PPT、向量搜索等）
+│   ├── ppt_graph.py    # LangGraph 工作流定义核心逻辑
+│   └── state.py        # 状态管理与 AsyncOpenAI 客户端
+├── routes/             # Flask 路由蓝图
+├── web/
+│   ├── static/         # 前端静态资源（CSS、JS）
+│   └── templates/      # 前端 HTML 模板
+├── tests/              # 单元测试与集成测试脚本
 ├── config/
-│   └── config.json    # API 配置文件
-├── templates/
-│   └── index.html     # 前端 Web 界面
-└── ppt_generator_service.py # Flask API 入口服务
+│   └── config.json     # API 配置文件
+├── output/             # 生成的 PPT/PDF 文件存放目录
+├── uploads/            # 上传的 PDF 临时存储目录
+├── main.py             # Flask API 入口服务
+└── requirements.txt    # Python 依赖列表
 ```
 
 ## 🌍 多语言支持
