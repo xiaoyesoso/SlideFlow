@@ -62,6 +62,33 @@ The frontend is built with vanilla JavaScript for maximum performance and zero b
 - **Dynamic DOM Rendering**: Leverages Tailwind CSS for efficient UI updates, providing real-time feedback for large-scale parallel generation tasks.
 - **Responsive Previews**: Uses CSS Transform Scale to provide perfectly scaled slide previews across various screen resolutions.
 
+## 🔌 MCP Mode Guide
+
+SlideFlow supports exposing its powerful PPT generation capabilities to any MCP-enabled Agent (like Claude Desktop) via the **Model Context Protocol (MCP)**.
+
+### 1. Configure MCP Server
+Add the following to your Agent's configuration file (e.g., `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "slideflow": {
+      "command": "python",
+      "args": ["/absolute/path/to/SlideFlow/mcp_server.py"]
+    }
+  }
+}
+```
+
+### 2. Recommended Agent Prompt
+For best results, use the following System Prompt for your Agent:
+> You are a PPT Orchestrator. Your goal is to use the slideflow tools to create structured, deep, and professional PPTs.
+> 1. **Structure**: Must include Cover, TOC, Chapter slides, multiple Content slides per chapter, and an End slide.
+> 2. **Depth**: Generate at least 2-3 detailed content slides per chapter to ensure professional value.
+> 3. **Delivery**: Once synthesized, you MUST provide the Markdown download links for both PDF and PPTX files to the user.
+
+---
+
 ## 🛠️ Installation & Running
 
 ### 1. Environment Setup

@@ -62,6 +62,33 @@ SlideFlow 是一个基于 LangGraph 工作流驱动的自动化 PPT 生成系统
 - **动态 DOM 渲染**：利用 Tailwind CSS 进行实时样式更新，支持大规模并行生成的页面进度实时反馈。
 - **响应式预览**：采用 CSS Transform Scale 技术，在不同分辨率下实现幻灯片预览的完美缩放适配。
 
+## 🔌 MCP 模式使用指南
+
+SlideFlow 支持通过 **Model Context Protocol (MCP)** 将其强大的 PPT 生成能力开放给任何支持 MCP 的 Agent（如 Claude Desktop）。
+
+### 1. 配置 MCP 服务
+在您的 Agent 配置文件中（如 `claude_desktop_config.json`）添加以下配置：
+
+```json
+{
+  "mcpServers": {
+    "slideflow": {
+      "command": "python",
+      "args": ["/绝对路径/到/SlideFlow/mcp_server.py"]
+    }
+  }
+}
+```
+
+### 2. Agent 提示词建议
+为了获得最佳效果，建议给 Agent 设置如下 System Prompt：
+> 你是一个 PPT 编排专家。你的目标是利用 slideflow 工具制作结构完整、内容深度丰富的 PPT。
+> 1. **结构要求**：必须包含封面、目录、章节页、内容页和封底。
+> 2. **深度要求**：每个章节至少生成 2-3 页详细内容，确保专业性。
+> 3. **交付要求**：合成完成后，必须向用户提供 PDF 和 PPTX 的 Markdown 下载链接。
+
+---
+
 ## 🛠️ 安装与运行
 
 ### 1. 环境准备
