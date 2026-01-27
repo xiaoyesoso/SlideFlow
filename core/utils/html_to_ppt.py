@@ -284,14 +284,19 @@ async def html_to_ppt(html_dir, ppt_path):
                 elif el['type'] == 'icon':
                     # Capture icon with high-res
                     icon_rect = {"x": el['x'], "y": el['y'], "width": el['width'], "height": el['height']}
-                    if icon_rect['width'] <= 0 or icon_rect['height'] <= 0: continue
+                    if icon_rect['width'] <= 1 or icon_rect['height'] <= 1: continue
                     
                     icon_path = f"temp_icon_{i}_{elements.index(el)}.png"
-                    # Ensure icon is visible before screenshot (redundant but safe)
-                    await page.screenshot(path=icon_path, clip=icon_rect)
-                    slide.shapes.add_picture(icon_path, Pt(x), Pt(y), Pt(w), Pt(h))
-                    if os.path.exists(icon_path):
-                        os.remove(icon_path)
+                    try:
+                        # Ensure icon is visible before screenshot (redundant but safe)
+                        await page.screenshot(path=icon_path, clip=icon_rect)
+                        slide.shapes.add_picture(icon_path, Pt(x), Pt(y), Pt(w), Pt(h))
+                        if os.path.exists(icon_path):
+                            os.remove(icon_path)
+                    except Exception as e:
+                        print(f"Warning: Failed to capture icon at {icon_rect}: {e}")
+                        if os.path.exists(icon_path):
+                            os.remove(icon_path)
 
         await browser.close()
 

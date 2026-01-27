@@ -13,7 +13,22 @@ SlideFlow is an automated PPT generation system driven by LangGraph workflows. B
     - **Editable Images**: All images (including illustrations and backgrounds) are independent image shapes that can be moved, scaled, and replaced.
     - **Vectorized Icon Processing**: Automatically identifies icon fonts (like MaterialIcons) in PDFs/HTML and extracts them as high-resolution transparent images, ensuring styles match the web version perfectly.
 - **Multi-Template Support (Few-shot)**: Quickly extend design styles via the `few_shot` directory.
-- **Real-time Log Streaming**: Supports real-time output of LLM Prompts and node logs via Flask Stream for easy debugging and monitoring.
+- **Real-time Log & Preview Streaming**: Supports real-time output of LLM Prompts, node logs, and **HTML slide previews** via Flask Stream, providing immediate visual feedback during generation.
+- **Immediate Task Control**: Includes a "Stop" button to immediately halt the backend generation process, preventing unnecessary resource consumption.
+- **Dynamic Asset Collection**: Real-time display of high-definition images gathered during the search process, with built-in error handling for broken links.
+- **Responsive Dashboard UI**: A redesigned 12-column grid layout that prioritizes generation content and previews, featuring a sticky log console for persistent monitoring.
+
+## 🎨 Frontend Features & Interaction
+
+The system features a modern responsive dashboard design that synchronizes with the backend in real-time via SSE (Server-Sent Events), delivering a seamless user experience:
+
+- **Visual Journey Timeline**: Real-time tracking of 7 core stages from "Initialization" to "Final Export". Supports **parallel stage visualization**, clearly indicating which tasks are running concurrently.
+- **Chapter-Level Parallel Visualization**: Real-time progress monitoring for parallel chapter generation and granular slide-level status (Image Search & HTML Generation).
+- **Live Slide Preview**: Integrated scaled Iframe preview system allowing users to browse through generated HTML slides as they are produced.
+- **Smart Asset Gallery**: Grouped display of high-definition images retrieved for each slide, providing immediate feedback on the visual direction.
+- **Task Persistence & Recovery**: Uses `localStorage` to maintain session state. The system can automatically recover progress and logs even after a page refresh or accidental closure.
+- **Dynamic Download Management**: Generates secure download links to backend absolute paths upon completion, featuring intelligent fallback mechanisms based on topic matching to ensure reliable file access.
+- **Real-time Technical Logs**: A sticky console on the right streams LLM prompts and system logs, making the generation process fully transparent.
 
 ## 🏗️ Architecture Design
 
@@ -40,6 +55,13 @@ Flask-based API service supporting:
 - `generate_full_ppt_stream`: Streaming generation interface.
 - Dynamic template loading.
 - Unified task folder management.
+
+### 4. Frontend Interaction Layer ([static/js/app.js](static/js/app.js))
+The frontend is built with vanilla JavaScript for maximum performance and zero build-step overhead. Core technologies include:
+- **SSE Communication**: Uses `EventSource` for unidirectional streaming, receiving real-time progress updates, image URLs, and HTML content from the backend.
+- **State Machine Synchronization**: Maintains a client-side state machine that mirrors the backend LangGraph nodes, ensuring the UI timeline stays perfectly in sync with execution.
+- **Dynamic DOM Rendering**: Leverages Tailwind CSS for efficient UI updates, providing real-time feedback for large-scale parallel generation tasks.
+- **Responsive Previews**: Uses CSS Transform Scale to provide perfectly scaled slide previews across various screen resolutions.
 
 ## 🛠️ Installation & Running
 
@@ -100,7 +122,10 @@ Once started, access the service at: `http://localhost:5001`
 ├── utils/
 │   ├── html_to_pdf.py # HTML to PDF tool
 │   ├── html_to_ppt.py # HTML to PPTX core conversion logic
-│   └── pdf_utils.py   # PDF text extraction tool
+│   ├── pdf_utils.py   # PDF text extraction tool
+│   ├── vector_utils.py # Vector search & Milvus Lite management
+│   └── optimize_target.py # Content optimization logic
+├── tests/             # Unit and integration tests
 ├── config/
 │   └── config.json    # API configuration
 ├── templates/

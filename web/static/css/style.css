@@ -1,0 +1,477 @@
+/* Loading animation */
+.dot-flashing {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #3b82f6;
+    color: #3b82f6;
+    animation: dot-flashing 1s infinite linear alternate;
+    animation-delay: 0.5s;
+}
+.dot-flashing::before, .dot-flashing::after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    top: 0;
+}
+.dot-flashing::before {
+    left: -15px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #3b82f6;
+    color: #3b82f6;
+    animation: dot-flashing 1s infinite alternate;
+    animation-delay: 0s;
+}
+.dot-flashing::after {
+    left: 15px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #3b82f6;
+    color: #3b82f6;
+    animation: dot-flashing 1s infinite alternate;
+    animation-delay: 1s;
+}
+@keyframes dot-flashing {
+    0% { background-color: #3b82f6; }
+    50%, 100% { background-color: rgba(59, 130, 246, 0.2); }
+}
+
+/* 预览容器样式 */
+.preview-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.preview-content {
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    border: none;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* HD Images Module removed */
+
+/* PPT Page Indicators */
+.ppt-page-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 3.5rem;
+}
+
+.ppt-page-indicator.pending {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+}
+
+.ppt-page-indicator.pending .ppt-page-status {
+    color: #9ca3af;
+}
+
+.ppt-page-indicator.generating {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+.ppt-page-indicator.generating .ppt-page-status {
+    color: #3b82f6;
+    animation: spin 1s linear infinite;
+}
+
+.ppt-page-indicator.completed {
+    background: #ecfdf5;
+    border-color: #10b981;
+}
+
+.ppt-page-indicator.completed .ppt-page-status {
+    color: #10b981;
+}
+
+.ppt-page-number {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.ppt-page-indicator.completed .ppt-page-number {
+    color: #065f46;
+}
+
+.ppt-page-indicator.generating .ppt-page-number {
+    color: #1e40af;
+}
+
+.ppt-page-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* User-Friendly Progress Journey - Premium Timeline Version */
+.journey-container {
+    background: #ffffff;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+.journey-step {
+    position: relative;
+    padding-left: 4rem;
+    padding-bottom: 2rem;
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The vertical progress line */
+.journey-step::before {
+    content: '';
+    position: absolute;
+    left: 1.125rem;
+    top: 2.5rem;
+    bottom: -0.5rem;
+    width: 2px;
+    background: #f3f4f6;
+    z-index: 1;
+    border-radius: 1px;
+}
+
+.journey-step.completed::before {
+    background: #10b981;
+}
+
+.journey-step.active::before {
+    background: linear-gradient(to bottom, #10b981, #3b82f6, #f3f4f6);
+}
+
+.journey-step:last-child::before {
+    display: none;
+}
+
+.journey-step-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem 0;
+}
+
+.journey-icon-wrapper {
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: #9ca3af;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.journey-icon-wrapper i {
+    font-size: 1.125rem;
+}
+
+.journey-step.active .journey-icon-wrapper {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.15), 0 4px 12px rgba(59, 130, 246, 0.25);
+    transform: scale(1.1);
+}
+
+.journey-step.completed .journey-icon-wrapper {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.journey-step-info {
+    flex-grow: 1;
+}
+
+.journey-step-title {
+    font-weight: 700;
+    color: #374151;
+    font-size: 1.0625rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.journey-step.active .journey-step-title {
+    color: #1e40af;
+}
+
+.journey-step-desc {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+    opacity: 0.8;
+}
+
+.journey-chevron {
+    color: #d1d5db;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-size: 1.25rem;
+}
+
+.journey-step.expanded .journey-chevron {
+    transform: rotate(180deg);
+    color: #3b82f6;
+}
+
+/* Internal Timeline Container */
+.journey-details {
+    margin-top: 1.25rem;
+    margin-left: -0.5rem;
+    display: none;
+    animation: journeyFadeIn 0.4s ease-out;
+}
+
+.journey-step.expanded .journey-details {
+    display: block;
+}
+
+@keyframes journeyFadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.inner-timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-left: 1px dashed #e5e7eb;
+    margin-left: 0.625rem;
+}
+
+.inner-node {
+    position: relative;
+}
+
+.node-card {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #f3f4f6;
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.inner-node.active .node-card {
+    border-color: #dbeafe;
+    background-color: #f8fbff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+    transform: translateX(4px);
+}
+
+/* PPT Page Timeline Blocks */
+.page-timeline-block {
+    animation: journeyFadeIn 0.5s ease-out;
+    transition: all 0.3s ease;
+}
+
+.page-timeline-block:hover {
+    background-color: #eff6ff;
+    border-left-color: #3b82f6;
+}
+
+.page-assets img {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-assets img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ppt-page-indicator {
+    position: relative;
+    width: 100%;
+    min-height: 50px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0.5rem;
+}
+
+.ppt-page-indicator.pending {
+    background: #f9fafb;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+}
+
+.ppt-page-indicator.generating {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.ppt-page-indicator.completed {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    color: #16a34a;
+}
+
+.ppt-page-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.125rem;
+}
+
+.ppt-page-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ppt-page-indicator.generating .ppt-page-status i {
+    animation: spin 2s linear infinite;
+}
+
+.ppt-page-step-tag {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3b82f6;
+    color: white;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+    z-index: 10;
+    font-weight: 500;
+}
+
+@keyframes pulse-border {
+    0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.inner-node.completed .node-card {
+    border-color: #f3f4f6;
+    opacity: 0.8;
+}
+
+.node-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.label-input { color: #3b82f6; }
+.label-process { color: #8b5cf6; }
+.label-output { color: #10b981; }
+
+.node-content {
+    color: #4b5563;
+    line-height: 1.6;
+    font-size: 0.875rem;
+}
+
+/* Loading Animation */
+.spinner-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: #ffffff;
+    animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Active Step Badge */
+.journey-step.active .journey-step-title::after {
+    content: 'LIVE';
+    font-size: 0.625rem;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    padding: 0.125rem 0.5rem;
+    border-radius: 100px;
+    font-weight: 800;
+    margin-left: 0.5rem;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+    animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.85; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* HD Images in Timeline removed */

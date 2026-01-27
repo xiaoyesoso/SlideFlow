@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PPT 生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+    <div class="max-w-7xl mx-auto py-12 px-4">
+        <div class="flex justify-end mb-4">
+            <div class="inline-flex rounded-md shadow-sm" role="group">
+                <button type="button" id="lang-zh" class="px-4 py-2 text-sm font-medium text-blue-600 bg-white border border-gray-200 rounded-l-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700 active-lang">
+                    中文
+                </button>
+                <button type="button" id="lang-en" class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-2 focus:ring-blue-700 focus:text-blue-700">
+                    English
+                </button>
+            </div>
+        </div>
+        <header class="text-center mb-12">
+            <h1 id="ui-title" class="text-4xl font-extrabold text-gray-900 mb-2">AI PPT 生成器</h1>
+            <p id="ui-subtitle" class="text-lg text-gray-600">一键从主题或 PDF 生成精美的专业 PPT</p>
+        </header>
+
+        <main class="bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-100">
+            <!-- Form Section -->
+            <div id="form-section" class="p-8">
+                <div class="space-y-6">
+                    <!-- Topic Input -->
+                    <div>
+                        <label for="topic" id="ui-label-topic" class="block text-sm font-semibold text-gray-700 mb-1">PPT 主题</label>
+                        <input type="text" id="topic" placeholder="例如：2025年中国低空经济发展深度分析" 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all">
+                    </div>
+
+                    <!-- PDF Upload -->
+                    <div>
+                        <label id="ui-label-pdf" class="block text-sm font-semibold text-gray-700 mb-1">上传参考 PDF (可选)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-400 transition-colors cursor-pointer relative" id="drop-zone">
+                            <div class="space-y-1 text-center">
+                                <i class="material-icons text-4xl text-gray-400">cloud_upload</i>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="pdf-upload" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500">
+                                        <span id="ui-click-upload">点击上传</span>
+                                        <input id="pdf-upload" name="pdf-upload" type="file" class="sr-only" accept=".pdf" multiple>
+                                    </label>
+                                    <p id="ui-drag-drop" class="pl-1">或拖拽文件到这里</p>
+                                </div>
+                                <p id="ui-pdf-hint" class="text-xs text-gray-500">仅支持 PDF 文件 (最大 16MB)</p>
+                            </div>
+                            <div id="file-list" class="mt-4 text-sm text-blue-600 font-medium"></div>
+                        </div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="flex items-center space-x-8">
+                        <div class="flex items-center">
+                            <input id="enable-search" type="checkbox" checked
+                                class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded transition-all">
+                            <label for="enable-search" id="ui-label-search" class="ml-2 block text-sm font-medium text-gray-700 cursor-pointer">
+                                开启联网搜索
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label for="template" id="ui-label-template" class="text-sm font-medium text-gray-700 mr-2">选择模板</label>
+                            <select id="template" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2 outline-none">
+                                <option value="company_report" id="opt-company">公司报告</option>
+                                <option value="sales_report" id="opt-sales">销售报告</option>
+                                <option value="university_project" id="opt-uni">大学课题项目演讲</option>
+                                <option value="junior_math" id="opt-math">初中一年级数学</option>
+                                <option value="primary_english" id="opt-eng">小学一年级英语</option>
+                                <option value="traffic_rules" id="opt-traffic">交通法规培训</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="pt-4">
+                        <button id="generate-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center space-x-2">
+                            <i class="material-icons">auto_awesome</i>
+                            <span id="ui-btn-generate">开始制作 PPT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section (Hidden initially) -->
+            <div id="progress-section" class="hidden p-8 border-t border-gray-100 bg-gray-50">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-900 flex items-center">
+                        <span id="ui-progress-title" class="mr-3">正在为您精心制作中...</span>
+                        <div class="dot-flashing"></div>
+                    </h2>
+                    <div class="flex items-center space-x-4">
+                        <span id="progress-status" class="text-sm font-medium text-blue-600">初始化...</span>
+                        <button id="stop-btn" class="flex items-center px-4 py-2 bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition-colors text-sm font-bold shadow-sm">
+                            <i class="material-icons text-sm mr-1">stop</i>
+                            <span id="ui-btn-stop">停止</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left Column: Generation Journey & Previews -->
+                    <div class="lg:col-span-12 space-y-8">
+                        <!-- Timeline: Generation Journey -->
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="material-icons text-blue-500">route</i>
+                                <h2 class="text-sm font-bold text-gray-700 uppercase tracking-wider" id="ui-label-timeline">生成全旅程</h2>
+                            </div>
+                            
+                            <div id="generation-journey" class="journey-container">
+                                <!-- Steps will be injected here -->
+                                <div id="ui-journey-steps" class="flex flex-col">
+                                    <div class="p-8 text-center text-gray-400 italic text-sm" id="ui-timeline-empty">
+                                        等待开始生成...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="result-section" class="hidden p-8 bg-blue-600 rounded-2xl text-white shadow-xl">
+                            <h2 class="text-2xl font-bold mb-6 flex items-center">
+                                <i class="material-icons mr-2">celebration</i>
+                                <span id="ui-result-title">✨ 制作完成！请下载您的文件：</span>
+                            </h2>
+                            <div class="flex flex-wrap gap-4">
+                                <a id="download-pptx" href="#" class="bg-white text-blue-600 hover:bg-blue-50 font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center">
+                                    <i class="material-icons mr-2">file_download</i>
+                                    <span id="ui-dl-pptx">下载 PPTX</span>
+                                </a>
+                                <a id="download-pdf" href="#" class="bg-white text-blue-600 hover:bg-blue-50 font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center">
+                                    <i class="material-icons mr-2">picture_as_pdf</i>
+                                    <span id="ui-dl-pdf">下载 PDF</span>
+                                </a>
+                                <a id="download-zip" href="#" class="bg-blue-500 text-white hover:bg-blue-400 font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center border border-blue-400">
+                                    <i class="material-icons mr-2">folder_zip</i>
+                                    <span id="ui-dl-zip">下载 HTML 源码</span>
+                                </a>
+                                <button id="restart-btn" class="bg-blue-700 text-white hover:bg-blue-800 font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center">
+                                    <i class="material-icons mr-2">restart_alt</i>
+                                    <span id="ui-btn-restart">制作另一个 PPT</span>
+                                </button>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-12 text-center text-gray-400 text-sm">
+            &copy; 2026 AI PPT Generator. Powered by LangGraph & Gemini.
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -39,9 +39,15 @@ venv.bak/
 
 # Project specific
 output/
-uploads/
+uploads/*
+!uploads/.gitkeep
+*.db
 *.log
 config/config.json
+milvus_demo.db
+test_milvus.db
+*.lock
+.*.db.lock
 
 # OS
 .DS_Store
