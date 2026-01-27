@@ -98,12 +98,22 @@ cp config/config.json.example config/config.json
 
 > **注意**：`config/config.json` 包含敏感信息，已被加入 `.gitignore`，不会被提交到 Git 仓库。
 
-### 3. 启动应用
-运行 Flask 服务：
-
+### 启动服务
 ```bash
+# 启动 Web 服务 (默认端口 5001)
 python main.py
+
+# 启动 MCP 服务 (Model Context Protocol)
+python mcp_server.py
 ```
+
+### 核心原子工具 (MCP)
+通过 `mcp_server.py` 暴露的原子能力工具，可供 LLM (如 Claude Desktop) 直接调用：
+- `read_pdf_text`: 提取 PDF 文本
+- `search_vector_db`: 向量数据库搜索
+- `convert_html_folder_to_pdf`: HTML 目录转 PDF
+- `convert_html_folder_to_pptx`: HTML 目录转 PPTX
+- `generate_ppt_workflow`: 触发完整 PPT 生成工作流
 
 服务启动后，在浏览器中访问：`http://localhost:5001`
 

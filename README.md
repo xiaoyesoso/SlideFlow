@@ -98,12 +98,22 @@ Then edit `config/config.json`:
 
 > **Note**: `config/config.json` contains sensitive information and is ignored by Git via `.gitignore`.
 
-### 3. Start the Application
-Run the Flask service:
-
+### 3. Starting Services
 ```bash
+# Start Web Service (Default port 5001)
 python main.py
+
+# Start MCP Service (Model Context Protocol)
+python mcp_server.py
 ```
+
+### Atomic Tools (MCP)
+The atomic capabilities exposed via `mcp_server.py` can be directly called by LLMs (e.g., Claude Desktop):
+- `read_pdf_text`: Extract text from PDF
+- `search_vector_db`: Search vector database
+- `convert_html_folder_to_pdf`: Convert HTML directory to PDF
+- `convert_html_folder_to_pptx`: Convert HTML directory to PPTX
+- `generate_ppt_workflow`: Trigger full PPT generation workflow
 
 Once started, access the service at: `http://localhost:5001`
 
