@@ -108,12 +108,48 @@ python mcp_server.py
 ```
 
 ### 核心原子工具 (MCP)
-通过 `mcp_server.py` 暴露的原子能力工具，可供 LLM (如 Claude Desktop) 直接调用：
-- `read_pdf_text`: 提取 PDF 文本
-- `search_vector_db`: 向量数据库搜索
-- `convert_html_folder_to_pdf`: HTML 目录转 PDF
-- `convert_html_folder_to_pptx`: HTML 目录转 PPTX
-- `generate_ppt_workflow`: 触发完整 PPT 生成工作流
+通过 `mcp_server.py` 暴露的原子能力工具，可供 LLM (如 Claude Desktop) 直接调用。这些工具设计为无状态且原子的，允许外部 Agent 编排整个工作流。
+
+#### 可用工具列表：
+
+1.  **`initialize_task_workspace(task_id: str) -> str`**
+    *   为新的演示文稿任务创建一个工作区目录。
+    *   返回任务目录的绝对路径。
+
+2.  **`read_pdf_text(pdf_path: str) -> str`**
+    *   从本地 PDF 文件中提取原始内容文本。
+    *   用于 RAG (检索增强生成) 上下文注入。
+
+3.  **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
+    *   对 PDF 内容执行语义搜索。
+    *   可选择在搜索前即时索引新的 PDF 文件。
+
+4.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
+    *   搜索高清背景图片 (Unsplash/Pexels)。
+    *   返回针对 PPT 幻灯片优化的图片 URL 和元数据。
+
+5.  **`save_html_to_workspace(html_content: str, file_name: str, task_id: str) -> str`**
+    *   将生成的 HTML 内容 (幻灯片) 保存到任务的 `html` 子目录中。
+    *   确保一致的文件命名和存储。
+
+6.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
+    *   将任务工作区中所有保存的 HTML 文件编译为最终的 PDF 和 PPTX 文档。
+    *   返回生成文件的路径。
+
+#### 工作流示例 (由 Agent 编排)：
+1.  **选择**: Agent 调用 `list_available_templates()` 查看可用风格。
+2.  **初始化**: Agent 调用 `initialize_task_workspace("任务名称")`。
+3.  **调研**: Agent 读取 PDF 或通过向量库搜索内容。
+4.  **规划**: Agent 调用 `get_generation_guidelines("outline")` 制定 PPT 大纲。
+5.  **生成 (循环)**:
+    *   Agent 调用 `get_template_reference(模板, 类型)` 获取标准 HTML 结构。
+    *   Agent 调用 `search_images(关键词)` 获取高清背景。
+    *   Agent 生成 HTML 并调用 `save_html_to_workspace` 保存。
+6.  **验证**: Agent 调用 `list_workspace_files` 确认所有页面已就绪。
+7.  **合成**: Agent 调用 `synthesize_final_documents` 生成最终 PPTX。
+
+### 推荐 Agent 提示词 (System Prompt)
+> "你是一个专业的 PPT 制作助手。你可以调用工具来搜索内容、查找高清图片，并将 HTML 设计转换为真实的 PPTX 文件。你的目标是通过编排以下工作流，帮助用户制作高质量、视觉精美的演示文稿：调研内容 -> 规划大纲 -> 基于模板设计每一页 -> 最后合成文档。"
 
 服务启动后，在浏览器中访问：`http://localhost:5001`
 

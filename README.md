@@ -108,12 +108,48 @@ python mcp_server.py
 ```
 
 ### Atomic Tools (MCP)
-The atomic capabilities exposed via `mcp_server.py` can be directly called by LLMs (e.g., Claude Desktop):
-- `read_pdf_text`: Extract text from PDF
-- `search_vector_db`: Search vector database
-- `convert_html_folder_to_pdf`: Convert HTML directory to PDF
-- `convert_html_folder_to_pptx`: Convert HTML directory to PPTX
-- `generate_ppt_workflow`: Trigger full PPT generation workflow
+The atomic capabilities exposed via `mcp_server.py` can be directly called by LLMs (e.g., Claude Desktop). These tools are designed to be stateless and atomic, allowing the external Agent to orchestrate the workflow.
+
+#### Available Tools:
+
+1.  **`initialize_task_workspace(task_id: str) -> str`**
+    *   Creates a workspace directory for a new presentation task.
+    *   Returns the absolute path to the task directory.
+
+2.  **`read_pdf_text(pdf_path: str) -> str`**
+    *   Extracts raw text content from a local PDF file.
+    *   Useful for RAG (Retrieval-Augmented Generation) context injection.
+
+3.  **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
+    *   Performs semantic search on PDF content.
+    *   Can optionally index new PDFs on-the-fly before searching.
+
+4.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
+    *   Searches for high-definition background images (Unsplash/Pexels).
+    *   Returns image URLs and metadata optimized for PPT slides.
+
+5.  **`save_html_to_workspace(html_content: str, file_name: str, task_id: str) -> str`**
+    *   Saves generated HTML content (slide) to the task's `html` subdirectory.
+    *   Ensures consistent file naming and storage.
+
+6.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
+    *   Compiles all saved HTML files in the task workspace into final PDF and PPTX documents.
+    *   Returns paths to the generated files.
+
+#### Workflow Example (Orchestrated by Agent):
+1.  **Selection**: Agent calls `list_available_templates()` to see styles.
+2.  **Initialization**: Agent calls `initialize_task_workspace("topic_name")`.
+3.  **Research**: Agent reads PDFs or searches vector DB for content.
+4.  **Planning**: Agent calls `get_generation_guidelines("outline")` to structure the PPT.
+5.  **Slide Generation (Loop)**:
+    *   For each slide, Agent calls `get_template_reference(template, type)` to get the HTML structure.
+    *   Agent calls `search_images(keywords)` to get background visuals.
+    *   Agent generates final HTML and calls `save_html_to_workspace`.
+6.  **Verification**: Agent calls `list_workspace_files` to ensure all pages are saved.
+7.  **Finalization**: Agent calls `synthesize_final_documents` to generate the downloadable PPTX.
+
+### Recommended Agent Prompt
+> "You are a professional PPT creation assistant. You have access to tools that can search for content, find HD images, and convert HTML designs into real PPTX files. Your goal is to help users create high-quality, visually stunning presentations by orchestrating the workflow: researching content -> planning the outline -> designing each slide with templates -> and finally synthesizing the document."
 
 Once started, access the service at: `http://localhost:5001`
 

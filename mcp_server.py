@@ -2,13 +2,15 @@
 import asyncio
 import os
 import json
+import shutil
 from typing import List, Dict, Any
 from fastmcp import FastMCP
-from core.utils.pdf_utils import extract_text_from_pdf, extract_text_from_pdfs
+from core.utils.pdf_utils import extract_text_from_pdf
 from core.utils.vector_utils import VectorSearchManager
 from core.utils.html_to_pdf import convert_html_to_pdf
 from core.utils.html_to_ppt import html_to_ppt
-from core.ppt_graph import run_ppt_generation
+from core.nodes.images import search_hd_backgrounds
+from core.utils.helpers import get_template_html, load_prompt
 
 # Initialize FastMCP server
 mcp = FastMCP("SlideFlow MCP Server")
@@ -21,6 +23,121 @@ def run_async(coro):
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
     return loop.run_until_complete(coro)
+
+@mcp.tool()
+def list_available_templates() -> List[str]:
+    """
+    Returns a list of available PPT style templates.
+    """
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    templates_dir = os.path.join(root_dir, "assets", "templates")
+    if not os.path.exists(templates_dir):
+        return []
+    return [d for d in os.listdir(templates_dir) if os.path.isdir(os.path.join(templates_dir, d))]
+
+@mcp.tool()
+def get_template_reference(template_name: str, page_type: str) -> str:
+    """
+    Gets reference HTML and CSS structure for a specific page type in a template.
+    
+    Args:
+        template_name: Name of the template (e.g., 'company_report').
+        page_type: Type of page ('cover', 'toc', 'chapter', 'content', 'end').
+    """
+    return get_template_html(template_name, page_type)
+
+@mcp.tool()
+def get_generation_guidelines(page_type: str) -> str:
+    """
+    Returns LLM system prompts and guidelines for generating specific PPT page types.
+    
+    Args:
+        page_type: Type of page ('cover', 'toc', 'chapter', 'content', 'end', 'outline').
+    """
+    return load_prompt(page_type)
+
+@mcp.tool()
+def list_workspace_files(task_id: str) -> List[str]:
+    """
+    Lists all saved HTML slides in the current task workspace.
+    
+    Args:
+        task_id: Unique identifier for the task.
+    """
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    html_dir = os.path.join(root_dir, "output", task_id, "html")
+    if not os.path.exists(html_dir):
+        return []
+    files = [f for f in os.listdir(html_dir) if f.endswith('.html')]
+    files.sort()
+    return files
+
+@mcp.tool()
+def initialize_task_workspace(task_id: str) -> str:
+    """
+    Initializes a directory for a new PPT task.
+    
+    Args:
+        task_id: Unique identifier for the task (e.g., topic name or UUID).
+        
+    Returns:
+        Path to the task directory.
+    """
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    task_dir = os.path.join(root_dir, "output", task_id)
+    html_dir = os.path.join(task_dir, "html")
+    
+    os.makedirs(html_dir, exist_ok=True)
+    return task_dir
+
+@mcp.tool()
+def search_images(query: str, count: int = 5) -> List[Dict[str, Any]]:
+    """
+    Searches for high-quality background images for PPT slides.
+    
+    Args:
+        query: Search keywords.
+        count: Number of images to return.
+        
+    Returns:
+        List of image objects with 'url' and 'description'.
+    """
+    async def _search():
+        results = await search_hd_backgrounds(query)
+        images = []
+        for r in results:
+            images.append({
+                "url": r.get('image', ''),
+                "description": r.get('title', ''),
+                "width": r.get('width', '1280'),
+                "height": r.get('height', '720')
+            })
+        return images[:count]
+    
+    return run_async(_search())
+
+@mcp.tool()
+def save_html_to_workspace(html_content: str, file_name: str, task_id: str) -> str:
+    """
+    Saves a generated HTML slide to the task workspace.
+    
+    Args:
+        html_content: The HTML content of the slide.
+        file_name: Name of the file (e.g., '01_cover.html').
+        task_id: Unique identifier for the task.
+        
+    Returns:
+        Path where the file was saved.
+    """
+    root_dir = os.path.dirname(os.path.abspath(__file__))
+    html_dir = os.path.join(root_dir, "output", task_id, "html")
+    os.makedirs(html_dir, exist_ok=True)
+    
+    file_path = os.path.join(html_dir, file_name)
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(html_content)
+    
+    return file_path
 
 @mcp.tool()
 def read_pdf_text(pdf_path: str) -> str:
@@ -39,7 +156,6 @@ def read_pdf_text(pdf_path: str) -> str:
 def search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict[str, Any]]:
     """
     Searches for relevant text chunks in the vector database. 
-    If pdf_paths is provided, it will initialize/update the vector store with those PDFs first.
     
     Args:
         query: The search query.
@@ -59,74 +175,36 @@ def search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) ->
     return run_async(_search())
 
 @mcp.tool()
-def convert_html_folder_to_pdf(html_dir: str, output_pdf_path: str) -> str:
+def synthesize_final_documents(task_id: str) -> Dict[str, str]:
     """
-    Converts a folder of HTML files to a single PDF.
+    Converts all HTML files in the task workspace to both PDF and PPTX.
     
     Args:
-        html_dir: Directory containing HTML files.
-        output_pdf_path: Destination path for the PDF.
+        task_id: Unique identifier for the task.
         
     Returns:
-        Status message.
+        Paths to the generated PDF and PPTX files.
     """
-    async def _convert():
-        await convert_html_to_pdf(html_dir, output_pdf_path)
-        return f"Successfully converted HTMLs in {html_dir} to {output_pdf_path}"
-    
-    return run_async(_convert())
-
-@mcp.tool()
-def convert_html_folder_to_pptx(html_dir: str, output_pptx_path: str) -> str:
-    """
-    Converts a folder of HTML files to a PPTX presentation.
-    
-    Args:
-        html_dir: Directory containing HTML files.
-        output_pptx_path: Destination path for the PPTX.
+    async def _synthesize():
+        root_dir = os.path.dirname(os.path.abspath(__file__))
+        task_dir = os.path.join(root_dir, "output", task_id)
+        html_dir = os.path.join(task_dir, "html")
         
-    Returns:
-        Status message.
-    """
-    async def _convert():
-        result = await html_to_ppt(html_dir, output_pptx_path)
-        if result:
-            return f"Successfully converted HTMLs in {html_dir} to {output_pptx_path}"
-        else:
-            return "Conversion failed."
+        pdf_output = os.path.join(task_dir, f"{task_id}.pdf")
+        pptx_output = os.path.join(task_dir, f"{task_id}.pptx")
+        
+        # 1. HTML to PDF
+        await convert_html_to_pdf(html_dir, pdf_output)
+        
+        # 2. HTML to PPTX
+        await html_to_ppt(html_dir, pptx_output)
+        
+        return {
+            "pdf_path": pdf_output,
+            "pptx_path": pptx_output
+        }
             
-    return run_async(_convert())
-
-@mcp.tool()
-def generate_ppt_workflow(topic: str, template_name: str = "company_report", language: str = "zh", pdf_paths: List[str] = None) -> str:
-    """
-    Triggers the full PPT generation workflow.
-    Note: This is a long-running process that returns immediately with a task initiation message.
-    It runs the workflow in the background but waits for completion in this tool call for simplicity 
-    (or could be adapted to return a task ID if async execution is preferred in MCP context).
-    For MCP, blocking until completion is usually safer unless we have a status polling mechanism.
-    
-    Args:
-        topic: The topic of the presentation.
-        template_name: Template to use (default: "company_report").
-        language: Language code (default: "zh").
-        pdf_paths: Optional list of reference PDF paths.
-        
-    Returns:
-        Final state summary or error message.
-    """
-    async def _run():
-        final_state = await run_ppt_generation(
-            topic=topic,
-            template_name=template_name,
-            language=language,
-            pdf_paths=pdf_paths
-        )
-        if "error" in final_state and final_state["error"]:
-             return f"Error: {final_state['error']}"
-        return f"PPT Generation Completed. Output files: {final_state.get('pptx_path')}, {final_state.get('pdf_path')}"
-
-    return run_async(_run())
+    return run_async(_synthesize())
 
 if __name__ == "__main__":
     mcp.run()
