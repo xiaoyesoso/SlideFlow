@@ -79,20 +79,32 @@ pip install -r requirements.txt
 playwright install chromium
 ```
 
-### 2. 配置 API 密钥
-系统需要 LLM 接口支持。请参考 `config/config.json.example` 创建 `config/config.json` 文件，并填入您的 API 信息：
+### 2. 配置 API Key
+系统支持两种运行模式，配置要求如下：
+
+- **MCP 模式 (Model Context Protocol)**：作为工具挂载给外部 Agent（如 Claude Desktop）。
+    - **仅需配置 Embedding**：用于 `search_vector_db` 等 RAG 工具。
+    - **无需配置大模型**：Agent 会使用其客户端自身配置的大模型进行推理和规划。
+- **Web 应用模式 (Web App)**：直接使用本项目提供的网页端生成 PPT。
+    - **需配置大模型和 Embedding**：后端流程需要调用大模型进行内容生成。
+
+根据 `config/config.json.example` 创建 `config/config.json`：
 
 ```bash
 cp config/config.json.example config/config.json
 ```
 
-然后编辑 `config/config.json`：
+编辑 `config/config.json`：
 
 ```json
 {
-    "api_key": "您的_API_KEY",
-    "base_url": "您的_BASE_URL",
-    "model": "您的_MODEL_ID"
+    "emb_api_key": "你的_EMBEDDING_API_KEY",
+    "emb_base_url": "你的_EMBEDDING_BASE_URL",
+    "embedding_model": "你的_EMBEDDING模型ID",
+
+    "api_key": "你的_LLM_API_KEY (仅Web应用需要)",
+    "base_url": "你的_LLM_BASE_URL (仅Web应用需要)",
+    "model": "你的_LLM模型ID (仅Web应用需要)"
 }
 ```
 
@@ -112,44 +124,68 @@ python mcp_server.py
 
 #### 可用工具列表：
 
-1.  **`initialize_task_workspace(task_id: str) -> str`**
-    *   为新的演示文稿任务创建一个工作区目录。
-    *   返回任务目录的绝对路径。
+1.  **`list_available_templates() -> List[str]`**
+    *   获取系统中所有可用的 PPT 风格模板列表（如 `company_report`, `junior_math` 等）。
 
-2.  **`read_pdf_text(pdf_path: str) -> str`**
-    *   从本地 PDF 文件中提取原始内容文本。
-    *   用于 RAG (检索增强生成) 上下文注入。
+2.  **`get_template_reference(template_name, page_type) -> str`**
+    *   获取特定模板中特定页面类型（封面、目录、正文等）的 HTML/CSS 结构参考。
 
-3.  **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
-    *   对 PDF 内容执行语义搜索。
-    *   可选择在搜索前即时索引新的 PDF 文件。
+3.  **`get_generation_guidelines(page_type) -> str`**
+    *   获取针对不同 PPT 页面类型的编写规范和系统提示词建议。
 
-4.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
-    *   搜索高清背景图片 (Unsplash/Pexels)。
-    *   返回针对 PPT 幻灯片优化的图片 URL 和元数据。
+4.  **`initialize_task_workspace(task_id: str) -> str`**
+    *   为新的 PPT 任务创建独立的工作区目录，并返回绝对路径。
 
-5.  **`save_html_to_workspace(html_content: str, file_name: str, task_id: str) -> str`**
-    *   将生成的 HTML 内容 (幻灯片) 保存到任务的 `html` 子目录中。
-    *   确保一致的文件命名和存储。
+5.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
+    *   搜索高清背景图片，返回针对幻灯片优化的 URL 和元数据。
 
-6.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
-    *   将任务工作区中所有保存的 HTML 文件编译为最终的 PDF 和 PPTX 文档。
-    *   返回生成文件的路径。
+6.  **`save_html_to_workspace(html_content, file_name, task_id) -> str`**
+    *   将 Agent 生成的幻灯片 HTML 代码保存到任务工作区。
 
-#### 工作流示例 (由 Agent 编排)：
-1.  **选择**: Agent 调用 `list_available_templates()` 查看可用风格。
-2.  **初始化**: Agent 调用 `initialize_task_workspace("任务名称")`。
-3.  **调研**: Agent 读取 PDF 或通过向量库搜索内容。
-4.  **规划**: Agent 调用 `get_generation_guidelines("outline")` 制定 PPT 大纲。
-5.  **生成 (循环)**:
-    *   Agent 调用 `get_template_reference(模板, 类型)` 获取标准 HTML 结构。
-    *   Agent 调用 `search_images(关键词)` 获取高清背景。
-    *   Agent 生成 HTML 并调用 `save_html_to_workspace` 保存。
-6.  **验证**: Agent 调用 `list_workspace_files` 确认所有页面已就绪。
-7.  **合成**: Agent 调用 `synthesize_final_documents` 生成最终 PPTX。
+7.  **`list_workspace_files(task_id: str) -> List[str]`**
+    *   列出当前工作区中已保存的所有 HTML 文件，用于进度跟踪。
 
-### 推荐 Agent 提示词 (System Prompt)
-> "你是一个专业的 PPT 制作助手。你可以调用工具来搜索内容、查找高清图片，并将 HTML 设计转换为真实的 PPTX 文件。你的目标是通过编排以下工作流，帮助用户制作高质量、视觉精美的演示文稿：调研内容 -> 规划大纲 -> 基于模板设计每一页 -> 最后合成文档。"
+8.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
+    *   将工作区内所有 HTML 文件一键编译为最终的 PDF 和 PPTX 文档。
+
+9.  **`read_pdf_text(pdf_path: str) -> str`**
+    *   提取本地 PDF 文本，用于 RAG 上下文注入。
+
+10. **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
+    *   对 PDF 内容执行语义搜索，支持即时索引。
+
+#### 工作流阶段（与核心 Graph 逻辑一致）：
+
+1.  **[Setup]**: Agent 调用 `initialize_task_workspace(task_id)` 初始化项目目录。
+2.  **[Research]**: Agent 使用 `search_web(query)` 或 `search_vector_db(query)` 收集事实数据。
+3.  **[Planning]**: Agent 调用 `get_generation_guidelines("outline")` 并结合收集到的数据生成结构化的 JSON 大纲。
+4.  **[Content]**: 针对大纲中的每个章节，Agent 调用 `get_generation_guidelines("chapter_content")` 将大纲扩展为详细的幻灯片内容。
+5.  **[Design]**: 
+    *   Agent 通过 `list_available_templates()` 选择视觉风格。
+    *   对于每页幻灯片，Agent 调用 `get_template_reference(template, page_type)` 获取 HTML 结构。
+    *   Agent 调用 `search_images(keywords)` 获取高质量背景图。
+    *   Agent 生成最终 HTML 并调用 `save_html_to_workspace(html, filename, task_id)` 保存。
+6.  **[Synthesis]**: Agent 调用 `synthesize_final_documents(task_id)` 编译生成最终的 PPTX 文件。
+
+### 推荐的 Agent 提示词 (Prompt)
+> "你是一个专业的 PPT 编排专家 (PPT Orchestrator)。你的使命是自主管理高质量演示文稿的端到端生命周期，模拟从数据到设计的结构化工作流。
+
+> **你的操作指南：**
+> 1. **阶段 1：探索与准备 (Discovery & Setup)**：初始化任务工作区。如果主题较为宽泛，请使用研究工具 (`search_web`, `search_vector_db`) 收集深度背景资料。
+> 2. **阶段 2：结构化规划 (Structural Planning)**：获取 'outline' 指引。结合你的研究成果，创建一个逻辑严密、JSON 格式的大纲（包含章节和摘要）。**这就是你的蓝图。**
+> 3. **阶段 3：内容扩展 (Content Expansion)**：针对蓝图中的每个章节，获取 'chapter_content' 指引。将简短的摘要扩展为详细的要点和叙述逻辑。
+> 4. **阶段 4：视觉执行 (Visual Execution)**：
+>    *   选择一个与主题专业性相匹配的模板。
+>    *   **完整结构要求**：一份专业的 PPT 必须包含：封面 -> 目录 -> **章节页 (Chapter)** -> 多页内容页 (Content) -> 下一章章节页 -> ... -> 封底。
+>    *   **深度内容生成**：针对每个章节，至少生成 2-3 页详细的内容页，避免内容过于单薄。
+>    *   为规划中的每一页幻灯片获取 HTML 参考，并查找高清背景图。
+>    *   通过将扩展后的内容和图片注入模板结构，生成最终的 HTML。
+>    *   **至关重要**：保存幻灯片时必须带有数字前缀（如 `00_cover.html`, `01_toc.html`），以保持正确顺序。
+> 5. **阶段 5：合成与交付 (Synthesis & Delivery)**：在所有幻灯片保存完成后，触发最终合成工具。
+>    *   **重要：** 合成成功后，你会收到包含 `pdf_link` 和 `pptx_link` 的结果。
+>    *   **必须：** 请直接以可点击的 Markdown 链接形式向用户回复下载地址（例如：`[点击下载 PDF 预览](file:///path/to/pdf)` 和 `[点击下载 PPTX 源文件](file:///path/to/pptx)`）。
+
+> 在最终合成前，始终使用 `list_workspace_files` 验证进度。你对内容拥有完全的创意控制权，但必须遵循这一逻辑流程以确保技术上的一致性。"
 
 服务启动后，在浏览器中访问：`http://localhost:5001`
 
@@ -174,6 +210,7 @@ python mcp_server.py
 ├── output/             # 生成的 PPT/PDF 文件存放目录
 ├── uploads/            # 上传的 PDF 临时存储目录
 ├── main.py             # Flask API 入口服务
+├── mcp_server.py       # MCP 服务入口（原子能力暴露）
 └── requirements.txt    # Python 依赖列表
 ```
 

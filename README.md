@@ -80,7 +80,15 @@ playwright install chromium
 ```
 
 ### 2. Configure API Keys
-The system requires LLM API access. Create `config/config.json` based on `config/config.json.example`:
+The system supports two operation modes with different configuration requirements:
+
+- **MCP Mode (Model Context Protocol)**: Exposed as tools to an external Agent (e.g., Claude Desktop).
+    - **Only Embedding Config Required**: Used for `search_vector_db` and RAG tools.
+    - **No LLM Config Needed**: The Agent uses its client-side configured LLM for reasoning and planning.
+- **Web App Mode**: Using the provided web interface to generate PPTs.
+    - **Both LLM and Embedding Config Required**: The backend workflow invokes the LLM for content generation.
+
+Create `config/config.json` based on `config/config.json.example`:
 
 ```bash
 cp config/config.json.example config/config.json
@@ -90,9 +98,13 @@ Then edit `config/config.json`:
 
 ```json
 {
-    "api_key": "YOUR_API_KEY",
-    "base_url": "YOUR_BASE_URL",
-    "model": "YOUR_MODEL_ID"
+    "emb_api_key": "YOUR_EMBEDDING_API_KEY",
+    "emb_base_url": "YOUR_EMBEDDING_BASE_URL",
+    "embedding_model": "YOUR_EMBEDDING_MODEL_ID",
+
+    "api_key": "YOUR_LLM_API_KEY (Web App Only)",
+    "base_url": "YOUR_LLM_BASE_URL (Web App Only)",
+    "model": "YOUR_LLM_MODEL_ID (Web App Only)"
 }
 ```
 
@@ -112,44 +124,68 @@ The atomic capabilities exposed via `mcp_server.py` can be directly called by LL
 
 #### Available Tools:
 
-1.  **`initialize_task_workspace(task_id: str) -> str`**
-    *   Creates a workspace directory for a new presentation task.
-    *   Returns the absolute path to the task directory.
+1.  **`list_available_templates() -> List[str]`**
+    *   Gets a list of all available PPT style templates (e.g., `company_report`, `junior_math`).
 
-2.  **`read_pdf_text(pdf_path: str) -> str`**
-    *   Extracts raw text content from a local PDF file.
-    *   Useful for RAG (Retrieval-Augmented Generation) context injection.
+2.  **`get_template_reference(template_name, page_type) -> str`**
+    *   Gets the HTML/CSS structure reference for a specific page type in a template.
 
-3.  **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
-    *   Performs semantic search on PDF content.
-    *   Can optionally index new PDFs on-the-fly before searching.
+3.  **`get_generation_guidelines(page_type) -> str`**
+    *   Gets the writing standards and system prompt suggestions for different PPT page types.
 
-4.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
-    *   Searches for high-definition background images (Unsplash/Pexels).
-    *   Returns image URLs and metadata optimized for PPT slides.
+4.  **`initialize_task_workspace(task_id: str) -> str`**
+    *   Creates an independent workspace directory for a new PPT task and returns the absolute path.
 
-5.  **`save_html_to_workspace(html_content: str, file_name: str, task_id: str) -> str`**
-    *   Saves generated HTML content (slide) to the task's `html` subdirectory.
-    *   Ensures consistent file naming and storage.
+5.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
+    *   Searches for high-definition background images and returns slide-optimized URLs and metadata.
 
-6.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
-    *   Compiles all saved HTML files in the task workspace into final PDF and PPTX documents.
-    *   Returns paths to the generated files.
+6.  **`save_html_to_workspace(html_content, file_name, task_id) -> str`**
+    *   Saves the Agent-generated slide HTML code to the task workspace.
 
-#### Workflow Example (Orchestrated by Agent):
-1.  **Selection**: Agent calls `list_available_templates()` to see styles.
-2.  **Initialization**: Agent calls `initialize_task_workspace("topic_name")`.
-3.  **Research**: Agent reads PDFs or searches vector DB for content.
-4.  **Planning**: Agent calls `get_generation_guidelines("outline")` to structure the PPT.
-5.  **Slide Generation (Loop)**:
-    *   For each slide, Agent calls `get_template_reference(template, type)` to get the HTML structure.
-    *   Agent calls `search_images(keywords)` to get background visuals.
-    *   Agent generates final HTML and calls `save_html_to_workspace`.
-6.  **Verification**: Agent calls `list_workspace_files` to ensure all pages are saved.
-7.  **Finalization**: Agent calls `synthesize_final_documents` to generate the downloadable PPTX.
+7.  **`list_workspace_files(task_id: str) -> List[str]`**
+    *   Lists all saved HTML files in the current workspace for progress tracking.
+
+8.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
+    *   Compiles all HTML files in the workspace into final PDF and PPTX documents in one click.
+
+9.  **`read_pdf_text(pdf_path: str) -> str`**
+    *   Extracts raw text from a local PDF for RAG context injection.
+
+10. **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
+    *   Performs semantic search on PDF content with on-the-fly indexing support.
+
+#### Workflow Phases (Aligned with Core Graph):
+
+1.  **[Setup]**: Agent calls `initialize_task_workspace(task_id)` to create the project directory.
+2.  **[Research]**: Agent uses `search_web(query)` or `search_vector_db(query)` to gather factual data.
+3.  **[Planning]**: Agent calls `get_generation_guidelines("outline")` and uses gathered data to generate a structured JSON outline.
+4.  **[Content]**: For each chapter in the outline, Agent calls `get_generation_guidelines("chapter_content")` to expand the outline into detailed slide content.
+5.  **[Design]**: 
+    *   Agent selects a style via `list_available_templates()`.
+    *   For each slide, Agent calls `get_template_reference(template, page_type)` for the HTML structure.
+    *   Agent calls `search_images(keywords)` for visual backgrounds.
+    *   Agent generates final HTML and calls `save_html_to_workspace(html, filename, task_id)`.
+6.  **[Synthesis]**: Agent calls `synthesize_final_documents(task_id)` to compile the PPTX.
 
 ### Recommended Agent Prompt
-> "You are a professional PPT creation assistant. You have access to tools that can search for content, find HD images, and convert HTML designs into real PPTX files. Your goal is to help users create high-quality, visually stunning presentations by orchestrating the workflow: researching content -> planning the outline -> designing each slide with templates -> and finally synthesizing the document."
+> "You are a professional PPT Orchestrator. Your mission is to autonomously manage the end-to-end lifecycle of a high-quality presentation, mirroring a structured data-to-design workflow.
+
+> **Your Operational Guidelines:**
+> 1. **Phase 1: Discovery & Setup**: Initialize the task workspace. If the topic is broad, use research tools (`search_web`, `search_vector_db`) to gather deep context.
+> 2. **Phase 2: Structural Planning**: Retrieve the 'outline' guidelines. Combine your research to create a logical, JSON-formatted outline (chapters and summaries). **This is your blueprint.**
+> 3. **Phase 3: Content Expansion**: For each chapter in your blueprint, retrieve 'chapter_content' guidelines. Expand the brief summaries into detailed bullet points and narrative flow.
+> 4. **Phase 4: Visual Execution**: 
+>    *   Select a template that matches the topic's professionalism.
+>    *   **Full Structure Requirement**: A professional PPT must include: Cover -> TOC -> **Chapter Pages** -> Multiple Content Pages per chapter -> Next Chapter -> ... -> End.
+>    *   **Deep Content Generation**: For each chapter, generate at least 2-3 detailed content slides to ensure depth and value.
+>    *   For every planned slide, get the HTML reference and find high-definition background images.
+>    *   Generate the final HTML by injecting your expanded content and images into the template structure.
+>    *   **Crucial**: Save slides with numeric prefixes (e.g., `00_cover.html`, `01_toc.html`) to maintain order.
+> 5. **Phase 5: Synthesis & Delivery**: Once all slides are saved, trigger the final synthesis to produce the PPTX and PDF documents.
+>    *   **IMPORTANT:** After successful synthesis, you will receive `pdf_link` and `pptx_link`.
+>    *   **MANDATORY:** You MUST provide these as clickable Markdown links directly to the user (e.g., `[Download PDF Preview](file:///path/to/pdf)` and `[Download PPTX Source](file:///path/to/pptx)`).
+
+> Always verify your progress using `list_workspace_files` before final synthesis. You have full creative control over the content, but you must follow this logical progression for technical consistency."
 
 Once started, access the service at: `http://localhost:5001`
 
@@ -174,7 +210,8 @@ Once started, access the service at: `http://localhost:5001`
 ├── output/             # Generated PPT/PDF files
 ├── uploads/            # Temporary storage for uploaded PDFs
 ├── main.py             # Flask API entry point
-└── requirements.txt    # Python dependencies
+├── mcp_server.py       # MCP service entry point (atomic tools)
+└── requirements.txt    # Python dependencies list
 ```
 
 ## 🌍 Multi-language Support
