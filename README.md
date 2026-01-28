@@ -1,4 +1,4 @@
-# 🌊 SlideFlow: Industrial-Grade AI-Powered PPT Automation Engine
+# 🌊 SlideFlow: Professional AI-Powered PPT Automation Engine
 
 English | [中文版](./README_zh.md)
 
