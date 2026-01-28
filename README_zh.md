@@ -1,4 +1,4 @@
-# 🌊 SlideFlow: 专业级 AI 驱动的 PPT 自动化生成引擎
+# 🌊 SlideFlow: AI 驱动的 PPT 自动化生成引擎
 
 [English](./README.md) | 中文版
 
