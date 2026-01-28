@@ -1,250 +1,263 @@
-# SlideFlow - High-Quality Automated PPT Generation System
+# 🌊 SlideFlow: Industrial-Grade AI-Powered PPT Automation Engine
 
-English | [简体中文](README_zh.md)
+English | [中文版](./README_zh.md)
 
-SlideFlow is an automated PPT generation system driven by LangGraph workflows. Based on a user-provided topic, it performs deep web searches to gather real-time content, combines it with pre-defined HTML templates, and ultimately generates visually expressive PPTX files with **editable elements**.
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Framework: LangGraph](https://img.shields.io/badge/Framework-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
+[![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-green.svg)](https://modelcontextprotocol.io/)
 
-## 🚀 Core Features
+SlideFlow is more than just a PPT generator; it's an end-to-end automation engine powered by **LangGraph** orchestration, **MCP (Model Context Protocol)**, and **RAG (Retrieval-Augmented Generation)**. It transforms vague ideas or complex documents into professional, high-fidelity, and fully editable presentations.
 
-- **LangGraph Workflow Orchestration**: Uses a state machine pattern to manage various stages of PPT generation (outline generation, deep search, image retrieval, HTML rendering, PDF synthesis, and PPT conversion).
-- **Deep Web Search**: Not only generates outlines but also performs deep searches for each chapter to ensure rich, up-to-date content.
-- **High-Fidelity Editable PPTX**:
-    - **Editable Text**: Text in generated PPTs are actual text boxes, allowing direct modification of fonts, sizes, and content.
-    - **Editable Images**: All images (including illustrations and backgrounds) are independent image shapes that can be moved, scaled, and replaced.
-    - **Vectorized Icon Processing**: Automatically identifies icon fonts (like MaterialIcons) in PDFs/HTML and extracts them as high-resolution transparent images, ensuring styles match the web version perfectly.
-- **Multi-Template Support (Few-shot)**: Quickly extend design styles via the `few_shot` directory.
-- **Real-time Log & Preview Streaming**: Supports real-time output of LLM Prompts, node logs, and **HTML slide previews** via Flask Stream, providing immediate visual feedback during generation.
-- **Immediate Task Control**: Includes a "Stop" button to immediately halt the backend generation process, preventing unnecessary resource consumption.
-- **Dynamic Asset Collection**: Real-time display of high-definition images gathered during the search process, with built-in error handling for broken links.
-- **Responsive Dashboard UI**: A redesigned 12-column grid layout that prioritizes generation content and previews, featuring a sticky log console for persistent monitoring.
+---
 
-## 🎨 Frontend Features & Interaction
+## 🏗️ Architecture: Highly Decoupled Productivity Model
 
-The system features a modern responsive dashboard design that synchronizes with the backend in real-time via SSE (Server-Sent Events), delivering a seamless user experience:
+SlideFlow adopts a four-layer architecture common in modern AI applications, ensuring excellence in Agent interaction, concurrent generation, and infrastructure scalability.
 
-- **Visual Journey Timeline**: Real-time tracking of 7 core stages from "Initialization" to "Final Export". Supports **parallel stage visualization**, clearly indicating which tasks are running concurrently.
-- **Chapter-Level Parallel Visualization**: Real-time progress monitoring for parallel chapter generation and granular slide-level status (Image Search & HTML Generation).
-- **Live Slide Preview**: Integrated scaled Iframe preview system allowing users to browse through generated HTML slides as they are produced.
-- **Smart Asset Gallery**: Grouped display of high-definition images retrieved for each slide, providing immediate feedback on the visual direction.
-- **Task Persistence & Recovery**: Uses `localStorage` to maintain session state. The system can automatically recover progress and logs even after a page refresh or accidental closure.
-- **Dynamic Download Management**: Generates secure download links to backend absolute paths upon completion, featuring intelligent fallback mechanisms based on topic matching to ensure reliable file access.
-- **Real-time Technical Logs**: A sticky console on the right streams LLM prompts and system logs, making the generation process fully transparent.
+### 1. Logical Architecture Overview (Mermaid)
 
-## 🏗️ Architecture Design
+```mermaid
+graph TD
+    subgraph Client_Layer [1. Interaction Layer]
+        User((User))
+        Agent[AI Agent / Claude Desktop]
+        Web_UI[Responsive Dashboard]
+    end
 
-The system is divided into several core modules:
+    subgraph Interface_Layer [2. Interface & Protocol Layer]
+        MCP_Server[FastMCP Server]
+        REST_API[Flask / Web API]
+        SSE_Engine[SSE Stream Engine]
+    end
 
-### 1. Workflow Orchestration ([core/ppt_graph.py](core/ppt_graph.py))
-Defines six core nodes using LangGraph:
-- `search_outline`: Generates the initial outline.
-- `chapter_content`: Performs deep search for chapters and generates detailed page content.
-- `page_generation`: Orchestrates parallel image search and HTML generation for each page.
-- `pdf_synthesis`: Converts HTML to high-precision PDF using Playwright.
-- `html_to_pptx`: Directly converts web elements into the final PPTX.
+    subgraph Logic_Layer [3. Logic Orchestration - LangGraph]
+        direction TB
+        SearchOutline[1. Web Search & Outline Gen]
+        ChapterContent[2. Deep Chapter Expansion]
+        PageGeneration[3. Atomic HTML Slide Gen]
+        PDFSynthesis[4. Pixel-Perfect PDF Synthesis]
+        HTMLToPPTX[5. Vectorized PPTX Conversion]
+        
+        SearchOutline --> ChapterContent
+        SearchOutline --> PageGeneration
+        ChapterContent --> PDFSynthesis
+        PageGeneration --> PDFSynthesis
+        PDFSynthesis --> HTMLToPPTX
+    end
 
-### 2. HTML to PPTX Conversion ([core/utils/html_to_ppt.py](core/utils/html_to_ppt.py))
-One of the core technical highlights, implementing:
-- **Element Extraction**: Distinguishes between background, images, and text blocks.
-- **Icon Merging**: Resolves the issue of split icon characters in PDF/HTML.
-- **Background Erasure**: Automatically erases text and foreground images when generating background images to prevent ghosting in the PPT.
-- **Font Matching**: Automatically maps web fonts to appropriate local fonts (e.g., Noto Sans SC).
+    subgraph Infrastructure_Layer [4. Execution & Infrastructure]
+        WebSearch[Serper / DuckDuckGo]
+        VectorDB[Milvus Lite / RAG]
+        Templates[Jinja2 / Tailwind CSS]
+        Conversion[Playwright / Python-pptx]
+    end
 
-### 3. Server Side ([main.py](main.py))
-Flask-based API service supporting:
-- `generate_full_ppt_stream`: Streaming generation interface.
-- Dynamic template loading.
-- Unified task folder management.
+    %% Data Flow
+    User --> Agent
+    User --> Web_UI
+    Agent -- Tool Calls --> MCP_Server
+    Web_UI -- API Requests --> REST_API
+    MCP_Server --> Logic_Layer
+    REST_API --> Logic_Layer
+    Logic_Layer --> Infrastructure_Layer
+    Logic_Layer --> VectorDB
+    Logic_Layer -.-> SSE_Engine
+    SSE_Engine -.-> Web_UI
+```
 
-### 4. Frontend Interaction Layer ([web/static/js/app.js](web/static/js/app.js))
-The frontend is built with vanilla JavaScript for maximum performance and zero build-step overhead. Core technologies include:
-- **SSE Communication**: Uses `EventSource` for unidirectional streaming, receiving real-time progress updates, image URLs, and HTML content from the backend.
-- **State Machine Synchronization**: Maintains a client-side state machine that mirrors the backend LangGraph nodes, ensuring the UI timeline stays perfectly in sync with execution.
-- **Dynamic DOM Rendering**: Leverages Tailwind CSS for efficient UI updates, providing real-time feedback for large-scale parallel generation tasks.
-- **Responsive Previews**: Uses CSS Transform Scale to provide perfectly scaled slide previews across various screen resolutions.
+### 2. Core Components Responsibility Table
 
-## 🔌 MCP Mode Guide
+| Layer | Component | Key Technology | Core Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Interaction** | Web Dashboard | Vue 3 + Tailwind | Provides real-time visual feedback, progress tracking, and logs. |
+| **Protocol** | MCP Server | FastMCP | Exposes 10 atomic tools, giving AI Agents "hands" and "eyes" to operate SlideFlow. |
+| **Orchestration** | LangGraph | StateGraph | Manages a complex DAG, enabling parallel content expansion and generation. |
+| **Infrastructure** | Vector RAG Engine | Milvus Lite | Provides local PDF retrieval for specialized knowledge enhancement. |
+| **Infrastructure** | Conversion Engine | Playwright | Performs pixel-level capture to map HTML templates to vectorized PPTX elements. |
 
-SlideFlow supports exposing its powerful PPT generation capabilities to any MCP-enabled Agent (like Claude Desktop) via the **Model Context Protocol (MCP)**.
+---
 
-### 1. Configure MCP Server
-Add the following to your Agent's configuration file (e.g., `claude_desktop_config.json`):
+## 🔬 Technical Deep Dive: Core Workflow Analysis
+
+### 1. LangGraph Orchestration: Precise Task Control
+
+The brain of SlideFlow is the state machine in [ppt_graph.py](core/ppt_graph.py). Unlike traditional linear scripts, it supports complex parallel processing and state backtracking.
+
+```python
+# core/ppt_graph.py core logic snippet
+def create_ppt_graph():
+    # PPTState stores the entire context (outline, pages, paths, etc.)
+    workflow = StateGraph(PPTState)
+
+    # Register 5 core nodes
+    workflow.add_node("search_outline", search_outline_node)   # Node 1: Structured JSON Outline
+    workflow.add_node("chapter_content", chapter_content_node) # Node 2: Deep Content Expansion (Parallel)
+    workflow.add_node("page_generation", page_generation_node) # Node 3: Atomic HTML Generation (Parallel)
+    workflow.add_node("pdf_synthesis", pdf_synthesis_node)     # Node 4: High-Fidelity PDF Rendering
+    workflow.add_node("html_to_pptx", html_to_pptx_node)       # Node 5: Vectorized PPTX Reconstruction
+
+    # Orchestration: Start expansion and page gen simultaneously after search
+    workflow.set_entry_point("search_outline")
+    workflow.add_edge("search_outline", "chapter_content")
+    workflow.add_edge("search_outline", "page_generation") 
+    
+    # Converge to synthesis after parallel branches finish
+    workflow.add_edge("chapter_content", "pdf_synthesis")
+    workflow.add_edge("page_generation", "pdf_synthesis") 
+    
+    workflow.add_edge("pdf_synthesis", "html_to_pptx")
+    workflow.add_edge("html_to_pptx", END)
+
+    return workflow.compile()
+```
+
+### 2. High-Fidelity HTML-to-PPTX: Bridging DOM and Vectors
+
+SlideFlow's "secret sauce" is in [html_to_ppt.py](core/utils/html_to_ppt.py). Instead of simple screenshots, it performs true element reconstruction.
+
+*   **Coordinate Capture**: Uses Playwright to execute custom JS, getting `getBoundingClientRect()` for every character, image, and shape.
+*   **Style Restoration**: Extracts computed CSS (RGB colors, font sizes, alignment) and maps them to `python-pptx` properties.
+*   **Layering Strategy**: Background -> Decorative Elements -> Text -> Icons.
+
+```javascript
+// html_to_ppt.py coordinate capture logic
+async () => {
+    const elements = [];
+    // Traverse all visible elements except scripts/styles
+    const allElements = document.querySelectorAll('body *:not(script):not(style)');
+    allElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const style = window.getComputedStyle(el);
+        
+        // Handle TextNodes and line breaks accurately
+        if (hasDirectText(el)) {
+            elements.push({
+                type: 'text',
+                text: el.textContent.trim(),
+                x: rect.left, y: rect.top, // Pixel-perfect coordinates
+                fontSize: parseFloat(style.fontSize),
+                fontFamily: style.fontFamily,
+                color: parseRGB(style.color), // Convert 'rgb(r,g,b)' to array
+                textAlign: style.textAlign
+            });
+        }
+    });
+    return elements;
+}
+```
+
+### 3. RAG Engine: Knowledge Enhancement with Milvus Lite
+
+In [vector_utils.py](core/utils/vector_utils.py), we integrate **Milvus Lite** to provide vertical domain knowledge.
+
+*   **Local Indexing**: No need for complex DB clusters; `milvus_demo.db` provides low-latency retrieval for local Agents.
+*   **Auto Chunking**: Uses `tiktoken` for precise token counting and overlapping chunks to ensure context integrity.
+
+```python
+# vector_utils.py core RAG logic
+class VectorSearchManager:
+    def __init__(self, db_path: str = "milvus_demo.db"):
+        # Initialize Milvus Lite client
+        self.milvus_client = MilvusClient(db_path)
+        self.collection_name = "pdf_chunks"
+
+    async def add_pdf(self, pdf_path: str):
+        """Vectorize PDF content and insert into Milvus"""
+        text = self.extract_text_from_pdf(pdf_path)
+        chunks = self.chunk_text(text, chunk_size=500, chunk_overlap=50)
+        
+        # Embed and insert into vector store
+        for chunk in chunks:
+            embedding = await self.get_embedding(chunk)
+            self.milvus_client.insert(
+                collection_name=self.collection_name,
+                data=[{"vector": embedding, "text": chunk, "source": pdf_path}]
+            )
+```
+
+---
+
+## 🔌 MCP Mode: Mounting SlideFlow to Your Agent
+
+### 1. Core Tool List (10 Atomic Tools)
+
+| Tool Name | Stage | Description |
+| :--- | :--- | :--- |
+| `initialize_task_workspace` | Setup | Creates a workspace directory for a new task. |
+| `search_web` | Research | Fetches real-time internet information via Serper/DuckDuckGo. |
+| `search_vector_db` | Research | Retrieves specialized knowledge from the local PDF vector store. |
+| `get_generation_guidelines` | Planning | **CRITICAL**: Gets System Prompts and rules for different slide types. |
+| `list_available_templates` | Design | Returns a list of built-in visual themes (e.g., `company_report`). |
+| `get_template_reference` | Design | Gets reference HTML/CSS structure for a specific template slide. |
+| `search_images` | Design | Searches for high-quality backgrounds to enhance visual appeal. |
+| `save_html_to_workspace` | Design | Saves Agent-generated HTML to disk. |
+| `list_workspace_files` | Verification | Lists all saved HTML slides for the current task. |
+| `synthesize_final_documents` | Synthesis | **Final Step**: Triggers Playwright and PPTX engines to generate outputs. |
+
+### 2. Configure Claude Desktop
+Mount SlideFlow as an "external skill" for Claude:
 
 ```json
 {
   "mcpServers": {
     "slideflow": {
       "command": "python",
-      "args": ["/absolute/path/to/SlideFlow/mcp_server.py"]
+      "args": ["/Users/your_path/SlideFlow/mcp_server.py"],
+      "env": {
+        "OPENAI_API_KEY": "sk-xxxx",
+        "SERPER_API_KEY": "xxxx"
+      }
     }
   }
 }
 ```
 
-### 2. Recommended Agent Prompt
-For best results, use the following System Prompt for your Agent:
-> You are a PPT Orchestrator. Your goal is to use the slideflow tools to create structured, deep, and professional PPTs.
-> 1. **Structure**: Must include Cover, TOC, Chapter slides, multiple Content slides per chapter, and an End slide.
-> 2. **Depth**: Generate at least 2-3 detailed content slides per chapter to ensure professional value.
-> 3. **Delivery**: Once synthesized, you MUST provide the Markdown download links for both PDF and PPTX files to the user.
-
 ---
 
-## 🛠️ Installation & Running
+## 🚀 Quick Start
 
-### 1. Environment Setup
-Ensure Python 3.10 or higher is installed.
-
+### 1. Prerequisites
 ```bash
-# Clone the repository (if not already done)
-git clone <repository-url>
-cd SlideFlow
-
-# Install dependencies
+# Recommended Python 3.10+
 pip install -r requirements.txt
 
-# Install Playwright browser cores
+# Install Playwright drivers (for HTML rendering)
 playwright install chromium
 ```
 
-### 2. Configure API Keys
-The system supports two operation modes with different configuration requirements:
+### 2. Running Modes
+*   **Web Dashboard**: Run `python main.py` and visit `http://localhost:5001`.
+*   **Agent Mode**: Connect `mcp_server.py` via Claude Desktop or any MCP client.
 
-- **MCP Mode (Model Context Protocol)**: Exposed as tools to an external Agent (e.g., Claude Desktop).
-    - **Only Embedding Config Required**: Used for `search_vector_db` and RAG tools.
-    - **No LLM Config Needed**: The Agent uses its client-side configured LLM for reasoning and planning.
-- **Web App Mode**: Using the provided web interface to generate PPTs.
-    - **Both LLM and Embedding Config Required**: The backend workflow invokes the LLM for content generation.
+---
 
-Create `config/config.json` based on `config/config.json.example`:
+## 🔮 Future Roadmap
 
-```bash
-cp config/config.json.example config/config.json
-```
+1. **Multimodal Chart Recognition**: Recognize charts in uploaded images and convert them to native PPT charts.
+2. **Multi-Agent Collaborative Flow**: Introduce "Design Agent" and "Copy Agent" for iterative optimization.
+3. **SVG Asset Library**: Support a wider range of vectorized icons and dynamic background templates.
 
-Then edit `config/config.json`:
-
-```json
-{
-    "emb_api_key": "YOUR_EMBEDDING_API_KEY",
-    "emb_base_url": "YOUR_EMBEDDING_BASE_URL",
-    "embedding_model": "YOUR_EMBEDDING_MODEL_ID",
-
-    "api_key": "YOUR_LLM_API_KEY (Web App Only)",
-    "base_url": "YOUR_LLM_BASE_URL (Web App Only)",
-    "model": "YOUR_LLM_MODEL_ID (Web App Only)"
-}
-```
-
-> **Note**: `config/config.json` contains sensitive information and is ignored by Git via `.gitignore`.
-
-### 3. Starting Services
-```bash
-# Start Web Service (Default port 5001)
-python main.py
-
-# Start MCP Service (Model Context Protocol)
-python mcp_server.py
-```
-
-### Atomic Tools (MCP)
-The atomic capabilities exposed via `mcp_server.py` can be directly called by LLMs (e.g., Claude Desktop). These tools are designed to be stateless and atomic, allowing the external Agent to orchestrate the workflow.
-
-#### Available Tools:
-
-1.  **`list_available_templates() -> List[str]`**
-    *   Gets a list of all available PPT style templates (e.g., `company_report`, `junior_math`).
-
-2.  **`get_template_reference(template_name, page_type) -> str`**
-    *   Gets the HTML/CSS structure reference for a specific page type in a template.
-
-3.  **`get_generation_guidelines(page_type) -> str`**
-    *   Gets the writing standards and system prompt suggestions for different PPT page types.
-
-4.  **`initialize_task_workspace(task_id: str) -> str`**
-    *   Creates an independent workspace directory for a new PPT task and returns the absolute path.
-
-5.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
-    *   Searches for high-definition background images and returns slide-optimized URLs and metadata.
-
-6.  **`save_html_to_workspace(html_content, file_name, task_id) -> str`**
-    *   Saves the Agent-generated slide HTML code to the task workspace.
-
-7.  **`list_workspace_files(task_id: str) -> List[str]`**
-    *   Lists all saved HTML files in the current workspace for progress tracking.
-
-8.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
-    *   Compiles all HTML files in the workspace into final PDF and PPTX documents in one click.
-
-9.  **`read_pdf_text(pdf_path: str) -> str`**
-    *   Extracts raw text from a local PDF for RAG context injection.
-
-10. **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
-    *   Performs semantic search on PDF content with on-the-fly indexing support.
-
-#### Workflow Phases (Aligned with Core Graph):
-
-1.  **[Setup]**: Agent calls `initialize_task_workspace(task_id)` to create the project directory.
-2.  **[Research]**: Agent uses `search_web(query)` or `search_vector_db(query)` to gather factual data.
-3.  **[Planning]**: Agent calls `get_generation_guidelines("outline")` and uses gathered data to generate a structured JSON outline.
-4.  **[Content]**: For each chapter in the outline, Agent calls `get_generation_guidelines("chapter_content")` to expand the outline into detailed slide content.
-5.  **[Design]**: 
-    *   Agent selects a style via `list_available_templates()`.
-    *   For each slide, Agent calls `get_template_reference(template, page_type)` for the HTML structure.
-    *   Agent calls `search_images(keywords)` for visual backgrounds.
-    *   Agent generates final HTML and calls `save_html_to_workspace(html, filename, task_id)`.
-6.  **[Synthesis]**: Agent calls `synthesize_final_documents(task_id)` to compile the PPTX.
-
-### Recommended Agent Prompt
-> "You are a professional PPT Orchestrator. Your mission is to autonomously manage the end-to-end lifecycle of a high-quality presentation, mirroring a structured data-to-design workflow.
-
-> **Your Operational Guidelines:**
-> 1. **Phase 1: Discovery & Setup**: Initialize the task workspace. If the topic is broad, use research tools (`search_web`, `search_vector_db`) to gather deep context.
-> 2. **Phase 2: Structural Planning**: Retrieve the 'outline' guidelines. Combine your research to create a logical, JSON-formatted outline (chapters and summaries). **This is your blueprint.**
-> 3. **Phase 3: Content Expansion**: For each chapter in your blueprint, retrieve 'chapter_content' guidelines. Expand the brief summaries into detailed bullet points and narrative flow.
-> 4. **Phase 4: Visual Execution**: 
->    *   Select a template that matches the topic's professionalism.
->    *   **Full Structure Requirement**: A professional PPT must include: Cover -> TOC -> **Chapter Pages** -> Multiple Content Pages per chapter -> Next Chapter -> ... -> End.
->    *   **Deep Content Generation**: For each chapter, generate at least 2-3 detailed content slides to ensure depth and value.
->    *   For every planned slide, get the HTML reference and find high-definition background images.
->    *   Generate the final HTML by injecting your expanded content and images into the template structure.
->    *   **Crucial**: Save slides with numeric prefixes (e.g., `00_cover.html`, `01_toc.html`) to maintain order.
-> 5. **Phase 5: Synthesis & Delivery**: Once all slides are saved, trigger the final synthesis to produce the PPTX and PDF documents.
->    *   **IMPORTANT:** After successful synthesis, you will receive `pdf_link` and `pptx_link`.
->    *   **MANDATORY:** You MUST provide these as clickable Markdown links directly to the user (e.g., `[Download PDF Preview](file:///path/to/pdf)` and `[Download PPTX Source](file:///path/to/pptx)`).
-
-> Always verify your progress using `list_workspace_files` before final synthesis. You have full creative control over the content, but you must follow this logical progression for technical consistency."
-
-Once started, access the service at: `http://localhost:5001`
+---
 
 ## 📂 Project Structure
 
 ```text
-├── assets/
-│   ├── templates/      # PPT template library (HTML/CSS), supports extensions
-│   └── prompts/        # LLM prompts for each workflow node
+SlideFlow/
 ├── core/
-│   ├── nodes/          # LangGraph workflow node implementations
-│   ├── utils/          # Core utility functions (PDF, PPT, Vector Search, etc.)
-│   ├── ppt_graph.py    # LangGraph workflow definition logic
-│   └── state.py        # State management and AsyncOpenAI client
-├── routes/             # Flask blueprints for API routes
-├── web/
-│   ├── static/         # Frontend static assets (CSS, JS)
-│   └── templates/      # Frontend HTML templates
-├── tests/              # Unit and integration tests
-├── config/
-│   └── config.json     # API configuration
-├── output/             # Generated PPT/PDF files
-├── uploads/            # Temporary storage for uploaded PDFs
-├── main.py             # Flask API entry point
-├── mcp_server.py       # MCP service entry point (atomic tools)
-└── requirements.txt    # Python dependencies list
+│   ├── nodes/          # LangGraph nodes (Outline, Content, Synthesis, etc.)
+│   ├── utils/          # Core utilities (RAG, Conversion, Search)
+│   ├── ppt_graph.py    # Workflow State Machine
+│   └── state.py        # Shared state PPTState definition
+├── web/                # Flask-based Dashboard
+├── mcp_server.py       # MCP Protocol Entry
+├── main.py             # Web Service Entry
+└── assets/             # Templates & Static Assets
 ```
 
-## 🌍 Multi-language Support
-The frontend supports **Chinese and English switching**. Click the language toggle button in the top right to switch seamlessly. Prompts during generation are also adjusted based on the selected language.
+---
 
-## 🎨 Visual Enhancement Logic
-- **Aspect Ratio Adaptation**: Intelligently selects HTML layouts based on searched image ratios to avoid stretching.
-- **Non-overlapping Layout**: Optimized prompts ensure text and illustrations are laid out reasonably without overlapping.
-- **High-Res Icon Extraction**: Renders icons at 6x scale to ensure they remain clear even when enlarged in PPT.
+## 📄 License
+This project is licensed under the **MIT License**.
+
+> **💡 Pro Tip**: For best results, use **Claude 3.5 Sonnet** or **GPT-4o** as the underlying model.

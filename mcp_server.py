@@ -195,15 +195,15 @@ def synthesize_final_documents(task_id: str) -> Dict[str, str]:
         await convert_html_to_pdf(html_dir, pdf_output)
         await html_to_ppt(html_dir, pptx_output)
         
-        # Convert to file:// URIs for clickable links in modern UIs
-        pdf_uri = f"file://{pdf_output}"
-        pptx_uri = f"file://{pptx_output}"
+        # Use relative paths for GitHub-compatible Markdown links
+        pdf_rel_path = f"output/{task_id}/{task_id}.pdf"
+        pptx_rel_path = f"output/{task_id}/{task_id}.pptx"
         
         return {
             "pdf_path": pdf_output,
             "pptx_path": pptx_output,
-            "pdf_link": pdf_uri,
-            "pptx_link": pptx_uri,
+            "pdf_link": pdf_rel_path,
+            "pptx_link": pptx_rel_path,
             "message": "Documents synthesized successfully. Provide the 'link' fields to the user as markdown links."
         }
     

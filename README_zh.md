@@ -1,250 +1,263 @@
-# SlideFlow - 高质量自动化 PPT 生成系统
+# 🌊 SlideFlow: 工业级 AI 驱动的 PPT 自动化生成引擎
 
-[English](README.md) | 简体中文
+[English](./README.md) | 中文版
 
-SlideFlow 是一个基于 LangGraph 工作流驱动的自动化 PPT 生成系统。它能够根据用户提供的主题，通过互联网深度搜索获取实时内容，结合预设 HTML 模板，最终生成具有高度视觉表现力且**元素可编辑**的 PPTX 文件。
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Framework: LangGraph](https://img.shields.io/badge/Framework-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
+[![Protocol: MCP](https://img.shields.io/badge/Protocol-MCP-green.svg)](https://modelcontextprotocol.io/)
 
-## 🚀 核心特性
+SlideFlow 不仅仅是一个 PPT 生成器，它是一个基于 **LangGraph** 状态机编排、**MCP (Model Context Protocol)** 协议驱动、并具备 **RAG (检索增强生成)** 能力的端到端自动化引擎。它能够将模糊的创意或繁杂的文档，转化为具备专业排版、高保真图像和完全可编辑性的演示文稿。
 
-- **LangGraph 工作流编排**：采用状态机模式管理 PPT 生成的各个阶段（大纲生成、深度搜索、图片检索、HTML 渲染、PDF 合成、PPT 转换）。
-- **互联网深度搜索**：不仅生成大纲，还会针对每个章节进行互联网深度搜索，确保内容丰富且具有时效性。
-- **高保真可编辑 PPTX**：
-    - **文字可编辑**：生成的 PPT 中的文字均为文本框，支持直接修改字体、大小 and 内容。
-    - **图片可编辑**：所有图片（包括插图和背景）均为独立的图片形状，支持移动、缩放和替换。
-    - **图标矢量化处理**：自动识别 PDF 中的图标字体（如 MaterialIcons），将其提取为高分辨率透明图像，确保样式与网页完全一致。
-- **多模板支持 (Few-shot)**：支持通过 `few_shot` 目录快速扩展不同的设计风格。
-- **实时日志与预览流**：支持通过 Flask Stream 实时输出 LLM Prompt、节点运行日志以及**HTML 幻灯片预览**，提供即时的可视化反馈。
-- **即时任务控制**：内置“停止”按钮，可立即中断后端生成流程，防止不必要的资源消耗。
-- **动态素材收集**：实时展示搜索过程中获取的高清图片素材，并内置链接错误处理机制。
-- **响应式仪表盘 UI**：重构的 12 列网格布局，优先展示生成内容与预览，并配备粘性日志控制台以便持续监控。
+---
 
-## 🎨 前端特性与交互
+## 🏗️ 架构设计：高度解耦的生产力模型
 
-系统采用现代化的响应式仪表盘设计，通过 SSE (Server-Sent Events) 技术实现与后端的实时同步，提供了极佳的用户体验：
+SlideFlow 采用现代 AI 应用的四层架构设计，确保了在 Agent 交互、并发生成和基础设施扩展上的卓越表现。
 
-- **可视化生成流程 (Journey Timeline)**：实时追踪从“初始化”到“最终导出”的 7 个核心阶段。支持**并行节点状态显示**，清晰展示后台正在同时执行的任务。
-- **章节级并行处理可视化**：前端能够实时展示各个章节并行生成的进度，以及每页幻灯片具体的“图片搜索”与“HTML 生成”状态。
-- **实时幻灯片预览**：集成高度缩放的 Iframe 预览系统，支持在生成过程中实时翻阅已完成的 HTML 页面。
-- **智能素材库展示**：按页面顺序分组展示搜索到的高清图片素材，方便用户在生成过程中预览视觉风格。
-- **任务持久化与恢复**：基于 `localStorage` 的任务锁定机制。即使页面刷新或意外关闭，系统也能自动恢复之前的生成进度与日志。
-- **动态下载管理**：导出完成后，系统会生成指向后端绝对路径的下载链接，并内置基于主题匹配的路径容错机制，确保文件获取的可靠性。
-- **实时技术日志流**：右侧配备粘性日志控制台，实时输出 LLM 的思考过程与系统运行状态，让生成过程不再是“黑盒”。
+### 1. 逻辑架构概览 (Mermaid)
 
-## 🏗️ 架构设计
+```mermaid
+graph TD
+    subgraph Client_Layer [1. 交互层]
+        User((用户))
+        Agent[AI Agent / Claude Desktop]
+        Web_UI[响应式 Dashboard]
+    end
 
-系统主要分为以下几个核心模块：
+    subgraph Interface_Layer [2. 接口与协议层]
+        MCP_Server[FastMCP Server]
+        REST_API[Flask / Web API]
+        SSE_Engine[SSE 流式推送引擎]
+    end
 
-### 1. 流程编排 ([core/ppt_graph.py](core/ppt_graph.py))
-使用 LangGraph 定义了核心节点：
-- `search_outline`: 生成初步大纲。
-- `chapter_content`: 对章节进行深度搜索并生成详细页面内容。
-- `page_generation`: 调度每页的并行图片搜索与 HTML 生成。
-- `pdf_synthesis`: 使用 Playwright 将 HTML 转换为高精度 PDF。
-- `html_to_pptx`: 将网页元素直接转换为最终的 PPTX。
+    subgraph Logic_Layer [3. 逻辑编排层 - LangGraph]
+        direction TB
+        SearchOutline[1. 联网搜索与大纲生成]
+        ChapterContent[2. 章节深度内容扩写]
+        PageGeneration[3. HTML 幻灯片原子生成]
+        PDFSynthesis[4. PDF 像素级合成]
+        HTMLToPPTX[5. PPTX 矢量化转换]
+        
+        SearchOutline --> ChapterContent
+        SearchOutline --> PageGeneration
+        ChapterContent --> PDFSynthesis
+        PageGeneration --> PDFSynthesis
+        PDFSynthesis --> HTMLToPPTX
+    end
 
-### 2. HTML 到 PPTX 转换 ([core/utils/html_to_ppt.py](core/utils/html_to_ppt.py))
-这是系统的核心技术点之一，实现了：
-- **元素提取**：区分背景、图片和文本块。
-- **图标合并**：解决 PDF/HTML 中图标字符被拆分的问题。
-- **背景擦除**：在生成背景图时自动擦除文本和前景图，防止 PPT 中出现重影。
-- **字体匹配**：自动将 Web 字体映射到合适的本地字体（如 Noto Sans SC）。
+    subgraph Infrastructure_Layer [4. 执行与基础设施层]
+        WebSearch[Serper / DuckDuckGo]
+        VectorDB[Milvus Lite / RAG]
+        Templates[Jinja2 / Tailwind CSS]
+        Conversion[Playwright / Python-pptx]
+    end
 
-### 3. 服务端 ([main.py](main.py))
-基于 Flask 的 API 服务，支持：
-- `generate_full_ppt_stream`: 流式生成接口。
-- 动态模板加载。
-- 统一的任务文件夹管理。
+    %% 数据流向
+    User --> Agent
+    User --> Web_UI
+    Agent -- 工具调用 --> MCP_Server
+    Web_UI -- API 请求 --> REST_API
+    MCP_Server --> Logic_Layer
+    REST_API --> Logic_Layer
+    Logic_Layer --> Infrastructure_Layer
+    Logic_Layer --> VectorDB
+    Logic_Layer -.-> SSE_Engine
+    SSE_Engine -.-> Web_UI
+```
 
-### 4. 前端交互层 ([web/static/js/app.js](web/static/js/app.js))
-系统前端采用原生 JavaScript 构建，无需复杂的框架安装，核心技术栈包括：
-- **SSE 通信**：通过 `EventSource` 实现单向流式数据传输，实时接收后端的生成进度、图片 URL 和 HTML 内容。
-- **状态机同步**：前端维护一套与后端 LangGraph 对应的状态机，确保 UI 上的时间轴与后台执行节点完全同步。
-- **动态 DOM 渲染**：利用 Tailwind CSS 进行实时样式更新，支持大规模并行生成的页面进度实时反馈。
-- **响应式预览**：采用 CSS Transform Scale 技术，在不同分辨率下实现幻灯片预览的完美缩放适配。
+### 2. 核心组件职责表
 
-## 🔌 MCP 模式使用指南
+| 层次 | 组件 | 关键技术 | 核心职责 |
+| :--- | :--- | :--- | :--- |
+| **交互层** | Web Dashboard | Vue 3 + Tailwind | 提供实时可视化反馈，展示生成进度与日志。 |
+| **协议层** | MCP Server | FastMCP | 暴露 10 个原子工具，使 AI Agent 具备操作 SlideFlow 的“手”和“眼”。 |
+| **编排层** | LangGraph | StateGraph | 管理复杂的有向无环图（DAG），实现内容的并行扩写与生成。 |
+| **基础设施层** | 矢量 RAG 引擎 | Milvus Lite | 基于本地向量库提供私有文档检索能力，增强内容的专业深度。 |
+| **基础设施层** | 转换引擎 | Playwright | 执行像素级捕获，将 HTML 模板精确映射到 PPTX 矢量元素。 |
 
-SlideFlow 支持通过 **Model Context Protocol (MCP)** 将其强大的 PPT 生成能力开放给任何支持 MCP 的 Agent（如 Claude Desktop）。
+---
 
-### 1. 配置 MCP 服务
-在您的 Agent 配置文件中（如 `claude_desktop_config.json`）添加以下配置：
+## 🔬 技术深潜：核心工作流深度解析
+
+### 1. LangGraph 状态机编排：精准的任务流控制
+
+SlideFlow 的核心大脑是位于 [ppt_graph.py](core/ppt_graph.py) 中的状态机。不同于传统的线性脚本，它支持复杂的并行处理和状态回溯。
+
+```python
+# core/ppt_graph.py 核心逻辑片段
+def create_ppt_graph():
+    # PPTState 存储了整个生成周期的所有上下文（大纲、页面、路径等）
+    workflow = StateGraph(PPTState)
+
+    # 注册 5 个核心工作节点
+    workflow.add_node("search_outline", search_outline_node)   # 节点 1：生成结构化 JSON 大纲
+    workflow.add_node("chapter_content", chapter_content_node) # 节点 2：深度内容扩写（并行）
+    workflow.add_node("page_generation", page_generation_node) # 节点 3：原子 HTML 生成（并行）
+    workflow.add_node("pdf_synthesis", pdf_synthesis_node)     # 节点 4：渲染为高保真 PDF
+    workflow.add_node("html_to_pptx", html_to_pptx_node)       # 节点 5：重建为矢量 PPTX
+
+    # 编排逻辑：Search 结束后，同时启动内容扩写与页面生成
+    workflow.set_entry_point("search_outline")
+    workflow.add_edge("search_outline", "chapter_content")
+    workflow.add_edge("search_outline", "page_generation") 
+    
+    # 两个分支完成后汇聚到合成节点
+    workflow.add_edge("chapter_content", "pdf_synthesis")
+    workflow.add_edge("page_generation", "pdf_synthesis") 
+    
+    workflow.add_edge("pdf_synthesis", "html_to_pptx")
+    workflow.add_edge("html_to_pptx", END)
+
+    return workflow.compile()
+```
+
+### 2. 高保真 HTML-to-PPTX：从 DOM 到矢量的桥梁
+
+这是 SlideFlow 的核心“黑科技”。通过 [html_to_ppt.py](core/utils/html_to_ppt.py)，我们避免了简单的“截图粘贴”，而是实现了真正的元素重建。
+
+*   **坐标捕获**：使用 Playwright 执行自定义 JS 脚本，获取每个字符、图像、形状的 `getBoundingClientRect()`。
+*   **样式还原**：提取计算后的 CSS 样式（如 RGB 颜色、字体大小、对齐方式），并映射到 `python-pptx` 的对应属性。
+*   **分层策略**：背景图片 -> 装饰性元素 -> 文本内容 -> 图标。
+
+```javascript
+// html_to_ppt.py 中的核心坐标捕获逻辑
+async () => {
+    const elements = [];
+    // 遍历所有非脚本和样式的可见元素
+    const allElements = document.querySelectorAll('body *:not(script):not(style)');
+    allElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const style = window.getComputedStyle(el);
+        
+        // 精确处理 TextNode 及其换行情况
+        if (hasDirectText(el)) {
+            elements.push({
+                type: 'text',
+                text: el.textContent.trim(),
+                x: rect.left, y: rect.top, // 像素级坐标
+                fontSize: parseFloat(style.fontSize),
+                fontFamily: style.fontFamily,
+                color: parseRGB(style.color), // 将 'rgb(r,g,b)' 转为数组
+                textAlign: style.textAlign
+            });
+        }
+    });
+    return elements;
+}
+```
+
+### 3. RAG 引擎：基于 Milvus Lite 的知识增强
+
+在 [vector_utils.py](core/utils/vector_utils.py) 中，我们集成了 **Milvus Lite**，为 PPT 提供垂直领域的知识支撑。
+
+*   **本地索引**：无需部署庞大的向量数据库集群，`milvus_demo.db` 即可满足本地 Agent 的低延迟检索需求。
+*   **自动切片**：使用 `tiktoken` 进行精准的 Token 计数和重叠切片（Chunking），确保上下文完整。
+
+```python
+# vector_utils.py 核心 RAG 逻辑
+class VectorSearchManager:
+    def __init__(self, db_path: str = "milvus_demo.db"):
+        # 初始化 Milvus Lite 客户端
+        self.milvus_client = MilvusClient(db_path)
+        self.collection_name = "pdf_chunks"
+
+    async def add_pdf(self, pdf_path: str):
+        """将 PDF 内容向量化并存入 Milvus"""
+        text = self.extract_text_from_pdf(pdf_path)
+        chunks = self.chunk_text(text, chunk_size=500, chunk_overlap=50)
+        
+        # 获取 Embedding 并存入向量库
+        for chunk in chunks:
+            embedding = await self.get_embedding(chunk)
+            self.milvus_client.insert(
+                collection_name=self.collection_name,
+                data=[{"vector": embedding, "text": chunk, "source": pdf_path}]
+            )
+```
+
+---
+
+## 🔌 MCP 模式：将 SlideFlow 挂载到您的 Agent
+
+### 1. 核心工具列表 (10 个原子工具)
+
+| 工具名称 | 作用阶段 | 功能描述 |
+| :--- | :--- | :--- |
+| `initialize_task_workspace` | 初始化 | 为新任务创建独立的工作目录，隔离 HTML、PDF 和 PPTX。 |
+| `search_web` | 调研 | 调用 Serper 或 DuckDuckGo 获取互联网实时信息。 |
+| `search_vector_db` | 调研 | 在本地 PDF 向量库中检索专业知识。 |
+| `get_generation_guidelines` | 规划 | **核心工具**：获取各类型页面的 System Prompt 和生成规则。 |
+| `list_available_templates` | 设计 | 返回系统内置的视觉模板列表（如 `company_report`）。 |
+| `get_template_reference` | 设计 | 获取特定模板页面的参考 HTML/CSS 结构。 |
+| `search_images` | 设计 | 搜索高清背景图片以增强幻灯片视觉效果。 |
+| `save_html_to_workspace` | 设计 | 将 Agent 生成的 HTML 代码保存到磁盘。 |
+| `list_workspace_files` | 验证 | 列出当前任务已保存的所有 HTML 幻灯片。 |
+| `synthesize_final_documents` | 合成 | **最终步骤**：触发 Playwright 和 PPTX 转换引擎生成产物。 |
+
+### 2. 配置 Claude Desktop
+将 SlideFlow 挂载为 Claude 的“外部技能”：
 
 ```json
 {
   "mcpServers": {
     "slideflow": {
       "command": "python",
-      "args": ["/绝对路径/到/SlideFlow/mcp_server.py"]
+      "args": ["/Users/your_path/SlideFlow/mcp_server.py"],
+      "env": {
+        "OPENAI_API_KEY": "sk-xxxx",
+        "SERPER_API_KEY": "xxxx"
+      }
     }
   }
 }
 ```
 
-### 2. Agent 提示词建议
-为了获得最佳效果，建议给 Agent 设置如下 System Prompt：
-> 你是一个 PPT 编排专家。你的目标是利用 slideflow 工具制作结构完整、内容深度丰富的 PPT。
-> 1. **结构要求**：必须包含封面、目录、章节页、内容页和封底。
-> 2. **深度要求**：每个章节至少生成 2-3 页详细内容，确保专业性。
-> 3. **交付要求**：合成完成后，必须向用户提供 PDF 和 PPTX 的 Markdown 下载链接。
-
 ---
 
-## 🛠️ 安装与运行
+## 🚀 快速开始
 
-### 1. 环境准备
-确保您的系统中已安装 Python 3.10 或更高版本。
-
+### 1. 环境依赖
 ```bash
-# 克隆仓库（如果尚未克隆）
-git clone <repository-url>
-cd SlideFlow
-
-# 安装依赖
+# 推荐 Python 3.10+
 pip install -r requirements.txt
 
-# 安装 Playwright 浏览器核心
+# 安装 Playwright 驱动（用于 HTML 渲染）
 playwright install chromium
 ```
 
-### 2. 配置 API Key
-系统支持两种运行模式，配置要求如下：
+### 2. 运行模式
+*   **Web 交互模式**：运行 `python main.py`，访问 `http://localhost:5001`。
+*   **Agent 模式**：通过 Claude Desktop 或其他 MCP 客户端连接 `mcp_server.py`。
 
-- **MCP 模式 (Model Context Protocol)**：作为工具挂载给外部 Agent（如 Claude Desktop）。
-    - **仅需配置 Embedding**：用于 `search_vector_db` 等 RAG 工具。
-    - **无需配置大模型**：Agent 会使用其客户端自身配置的大模型进行推理和规划。
-- **Web 应用模式 (Web App)**：直接使用本项目提供的网页端生成 PPT。
-    - **需配置大模型和 Embedding**：后端流程需要调用大模型进行内容生成。
+---
 
-根据 `config/config.json.example` 创建 `config/config.json`：
+## 🔮 未来展望
 
-```bash
-cp config/config.json.example config/config.json
-```
+1. **多模态图表识别**：直接识别用户上传图片中的图表并转化为 PPT 内部原生图表。
+2. **多 Agent 协作流**：引入“设计 Agent”和“文案 Agent”进行多轮博弈优化。
+3. **矢量资产库扩展**：支持更多样化的 SVG 图标和动态背景模板。
 
-编辑 `config/config.json`：
-
-```json
-{
-    "emb_api_key": "你的_EMBEDDING_API_KEY",
-    "emb_base_url": "你的_EMBEDDING_BASE_URL",
-    "embedding_model": "你的_EMBEDDING模型ID",
-
-    "api_key": "你的_LLM_API_KEY (仅Web应用需要)",
-    "base_url": "你的_LLM_BASE_URL (仅Web应用需要)",
-    "model": "你的_LLM模型ID (仅Web应用需要)"
-}
-```
-
-> **注意**：`config/config.json` 包含敏感信息，已被加入 `.gitignore`，不会被提交到 Git 仓库。
-
-### 启动服务
-```bash
-# 启动 Web 服务 (默认端口 5001)
-python main.py
-
-# 启动 MCP 服务 (Model Context Protocol)
-python mcp_server.py
-```
-
-### 核心原子工具 (MCP)
-通过 `mcp_server.py` 暴露的原子能力工具，可供 LLM (如 Claude Desktop) 直接调用。这些工具设计为无状态且原子的，允许外部 Agent 编排整个工作流。
-
-#### 可用工具列表：
-
-1.  **`list_available_templates() -> List[str]`**
-    *   获取系统中所有可用的 PPT 风格模板列表（如 `company_report`, `junior_math` 等）。
-
-2.  **`get_template_reference(template_name, page_type) -> str`**
-    *   获取特定模板中特定页面类型（封面、目录、正文等）的 HTML/CSS 结构参考。
-
-3.  **`get_generation_guidelines(page_type) -> str`**
-    *   获取针对不同 PPT 页面类型的编写规范和系统提示词建议。
-
-4.  **`initialize_task_workspace(task_id: str) -> str`**
-    *   为新的 PPT 任务创建独立的工作区目录，并返回绝对路径。
-
-5.  **`search_images(query: str, count: int = 5) -> List[Dict]`**
-    *   搜索高清背景图片，返回针对幻灯片优化的 URL 和元数据。
-
-6.  **`save_html_to_workspace(html_content, file_name, task_id) -> str`**
-    *   将 Agent 生成的幻灯片 HTML 代码保存到任务工作区。
-
-7.  **`list_workspace_files(task_id: str) -> List[str]`**
-    *   列出当前工作区中已保存的所有 HTML 文件，用于进度跟踪。
-
-8.  **`synthesize_final_documents(task_id: str) -> Dict[str, str]`**
-    *   将工作区内所有 HTML 文件一键编译为最终的 PDF 和 PPTX 文档。
-
-9.  **`read_pdf_text(pdf_path: str) -> str`**
-    *   提取本地 PDF 文本，用于 RAG 上下文注入。
-
-10. **`search_vector_db(query: str, pdf_paths: List[str] = None, top_k: int = 5) -> List[Dict]`**
-    *   对 PDF 内容执行语义搜索，支持即时索引。
-
-#### 工作流阶段（与核心 Graph 逻辑一致）：
-
-1.  **[Setup]**: Agent 调用 `initialize_task_workspace(task_id)` 初始化项目目录。
-2.  **[Research]**: Agent 使用 `search_web(query)` 或 `search_vector_db(query)` 收集事实数据。
-3.  **[Planning]**: Agent 调用 `get_generation_guidelines("outline")` 并结合收集到的数据生成结构化的 JSON 大纲。
-4.  **[Content]**: 针对大纲中的每个章节，Agent 调用 `get_generation_guidelines("chapter_content")` 将大纲扩展为详细的幻灯片内容。
-5.  **[Design]**: 
-    *   Agent 通过 `list_available_templates()` 选择视觉风格。
-    *   对于每页幻灯片，Agent 调用 `get_template_reference(template, page_type)` 获取 HTML 结构。
-    *   Agent 调用 `search_images(keywords)` 获取高质量背景图。
-    *   Agent 生成最终 HTML 并调用 `save_html_to_workspace(html, filename, task_id)` 保存。
-6.  **[Synthesis]**: Agent 调用 `synthesize_final_documents(task_id)` 编译生成最终的 PPTX 文件。
-
-### 推荐的 Agent 提示词 (Prompt)
-> "你是一个专业的 PPT 编排专家 (PPT Orchestrator)。你的使命是自主管理高质量演示文稿的端到端生命周期，模拟从数据到设计的结构化工作流。
-
-> **你的操作指南：**
-> 1. **阶段 1：探索与准备 (Discovery & Setup)**：初始化任务工作区。如果主题较为宽泛，请使用研究工具 (`search_web`, `search_vector_db`) 收集深度背景资料。
-> 2. **阶段 2：结构化规划 (Structural Planning)**：获取 'outline' 指引。结合你的研究成果，创建一个逻辑严密、JSON 格式的大纲（包含章节和摘要）。**这就是你的蓝图。**
-> 3. **阶段 3：内容扩展 (Content Expansion)**：针对蓝图中的每个章节，获取 'chapter_content' 指引。将简短的摘要扩展为详细的要点和叙述逻辑。
-> 4. **阶段 4：视觉执行 (Visual Execution)**：
->    *   选择一个与主题专业性相匹配的模板。
->    *   **完整结构要求**：一份专业的 PPT 必须包含：封面 -> 目录 -> **章节页 (Chapter)** -> 多页内容页 (Content) -> 下一章章节页 -> ... -> 封底。
->    *   **深度内容生成**：针对每个章节，至少生成 2-3 页详细的内容页，避免内容过于单薄。
->    *   为规划中的每一页幻灯片获取 HTML 参考，并查找高清背景图。
->    *   通过将扩展后的内容和图片注入模板结构，生成最终的 HTML。
->    *   **至关重要**：保存幻灯片时必须带有数字前缀（如 `00_cover.html`, `01_toc.html`），以保持正确顺序。
-> 5. **阶段 5：合成与交付 (Synthesis & Delivery)**：在所有幻灯片保存完成后，触发最终合成工具。
->    *   **重要：** 合成成功后，你会收到包含 `pdf_link` 和 `pptx_link` 的结果。
->    *   **必须：** 请直接以可点击的 Markdown 链接形式向用户回复下载地址（例如：`[点击下载 PDF 预览](file:///path/to/pdf)` 和 `[点击下载 PPTX 源文件](file:///path/to/pptx)`）。
-
-> 在最终合成前，始终使用 `list_workspace_files` 验证进度。你对内容拥有完全的创意控制权，但必须遵循这一逻辑流程以确保技术上的一致性。"
-
-服务启动后，在浏览器中访问：`http://localhost:5001`
+---
 
 ## 📂 项目结构
 
 ```text
-├── assets/
-│   ├── templates/      # PPT 模板库（HTML/CSS），支持多模板扩展
-│   └── prompts/        # 各个工作流节点的 LLM 提示词
+SlideFlow/
 ├── core/
-│   ├── nodes/          # LangGraph 工作流节点实现
-│   ├── utils/          # 核心工具函数（PDF、PPT、向量搜索等）
-│   ├── ppt_graph.py    # LangGraph 工作流定义核心逻辑
-│   └── state.py        # 状态管理与 AsyncOpenAI 客户端
-├── routes/             # Flask 路由蓝图
-├── web/
-│   ├── static/         # 前端静态资源（CSS、JS）
-│   └── templates/      # 前端 HTML 模板
-├── tests/              # 单元测试与集成测试脚本
-├── config/
-│   └── config.json     # API 配置文件
-├── output/             # 生成的 PPT/PDF 文件存放目录
-├── uploads/            # 上传的 PDF 临时存储目录
-├── main.py             # Flask API 入口服务
-├── mcp_server.py       # MCP 服务入口（原子能力暴露）
-└── requirements.txt    # Python 依赖列表
+│   ├── nodes/          # LangGraph 节点实现（大纲、内容、合成等）
+│   ├── utils/          # 核心工具类（RAG、转换引擎、搜索）
+│   ├── ppt_graph.py    # 工作流状态机定义
+│   └── state.py        # 共享状态 PPTState 定义
+├── web/                # 基于 Flask 的可视化看板
+├── mcp_server.py       # MCP 协议入口
+├── main.py             # Web 服务入口
+└── assets/             # 模板与静态资源
 ```
 
-## 🌍 多语言支持
-前端界面支持**中英文切换**。点击页面右上角的语言切换按钮，即可在中文和英文界面之间无缝切换。生成过程中的 Prompt 也会根据所选语言进行调整，确保生成内容符合语言偏好。
+---
 
-## 🎨 视觉增强逻辑
-- **长宽比适配**：根据搜索到的图片比例，智能选择 HTML 布局，避免图片拉伸。
-- **无重叠布局**：优化 Prompt，确保文字内容与插图在页面上布局合理，不产生重叠覆盖。
-- **高分图标提取**：以 6 倍缩放渲染图标，确保在 PPT 中无限放大依然清晰。
+## 📄 开源协议
+本项目采用 **MIT License**。
+
+> **💡 提示**：为了获得最佳生成质量，建议使用 **Claude 3.5 Sonnet** 或 **GPT-4o** 作为底层模型。
