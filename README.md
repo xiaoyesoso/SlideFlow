@@ -9,6 +9,8 @@ English | [中文版](./README_zh.md)
 
 SlideFlow is more than just a PPT generator; it's an end-to-end automation engine powered by **LangGraph** orchestration, **MCP (Model Context Protocol)**, and **RAG (Retrieval-Augmented Generation)**. It transforms vague ideas or complex documents into professional, high-fidelity, and fully editable presentations.
 
+![SlideFlow Dashboard](./assets/screenshots/dashboard_en.jpg)
+
 ---
 
 ## 🏗️ Architecture: Highly Decoupled Productivity Model

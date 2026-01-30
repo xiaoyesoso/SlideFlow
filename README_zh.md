@@ -9,6 +9,8 @@
 
 SlideFlow 不仅仅是一个 PPT 生成器，它是一个基于 **LangGraph** 状态机编排、**MCP (Model Context Protocol)** 协议驱动、并具备 **RAG (检索增强生成)** 能力的端到端自动化引擎。它能够将模糊的创意或繁杂的文档，转化为具备专业排版、高保真图像和完全可编辑性的演示文稿。
 
+![SlideFlow Dashboard](./assets/screenshots/dashboard_zh.jpg)
+
 ---
 
 ## 🏗️ 架构设计：高度解耦的生产力模型
